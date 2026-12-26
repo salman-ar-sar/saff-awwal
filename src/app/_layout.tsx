@@ -1,11 +1,16 @@
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, usePathname } from 'expo-router';
+import { setOptions as setSplashOptions } from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
 import { useAlertTaps } from '@/alerts/taps';
 import { AppRoot } from '@/components/app-root';
 import { openAppStore } from '@/data/app';
 import { useLocale } from '@/i18n';
+import { AppOpening } from '@/opening';
+import { openingPlayed, shouldPlayOpening } from '@/opening/once-a-day';
+import { SPLASH_FADE_MS } from '@/opening/timeline';
 import { useRemindersRunning } from '@/services/reminders-hook';
 import { useAppTheme } from '@/theme';
 
@@ -16,10 +21,25 @@ SplashScreen.preventAutoHideAsync();
 const hideSplash = () => SplashScreen.hide();
 
 export default function RootLayout() {
+  const [opening, setOpening] = useState(shouldPlayOpening);
+  const [appReady, setAppReady] = useState(false);
+  const ready = useCallback(() => setAppReady(true), []);
+  const shown = useCallback(() => {
+    openingPlayed();
+    setSplashOptions({ duration: SPLASH_FADE_MS }); // Android's usual 400 would hide the first movement
+    hideSplash();
+  }, []);
+  const done = useCallback(() => setOpening(false), []);
+  useEffect(() => {
+    if (appReady && !opening) hideSplash();
+  }, [appReady, opening]);
   return (
-    <AppRoot open={openAppStore} onReady={hideSplash}>
-      <Navigation />
-    </AppRoot>
+    <>
+      <AppRoot open={openAppStore} onReady={ready}>
+        <Navigation />
+      </AppRoot>
+      {opening && <AppOpening appReady={appReady} onShown={shown} onDone={done} />}
+    </>
   );
 }
 

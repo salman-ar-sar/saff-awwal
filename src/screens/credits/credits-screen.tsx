@@ -9,7 +9,7 @@ import { useLocale } from '@/i18n';
 import { Section } from '@/screens/estimates/section';
 import { spacing } from '@/theme';
 
-import { MAGNETIC_MODEL, ML_KIT, MIT_TEXT, SOFTWARE } from './packages';
+import { BSD_TEXT, LETTERING, MAGNETIC_MODEL, ML_KIT, MIT_TEXT, SOFTWARE } from './packages';
 
 /** Only approved sounds are built into the app. */
 export const creditedSounds = (all: Record<string, BundledSound>) => Object.values(all).filter((s) => s.approved && s.file);
@@ -25,6 +25,9 @@ export function CreditsScreen({ sounds = bundledSounds }: { sounds?: Record<stri
           ))}
         </Card>
         {!sounds.adhan?.approved && <AppText variant="label" tone="muted">{t('credits.adhan')}</AppText>}
+      </Section>
+      <Section title={t('credits.lettering')}>
+        <Card><Credit title={LETTERING.title} lines={[LETTERING.credit]} /></Card>
       </Section>
       <Section title={t('credits.data')}>
         <Card divided>
@@ -44,6 +47,9 @@ export function CreditsScreen({ sounds = bundledSounds }: { sounds?: Record<stri
       )}
       <Section title={t('credits.mit')}>
         <AppText variant="caption" tone="muted" selectable style={{ writingDirection: 'ltr' }}>{MIT_TEXT}</AppText>
+      </Section>
+      <Section title={t('credits.bsd')}>
+        <AppText variant="caption" tone="muted" selectable style={{ writingDirection: 'ltr' }}>{BSD_TEXT}</AppText>
       </Section>
     </Screen>
   );

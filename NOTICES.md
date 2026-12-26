@@ -5,6 +5,8 @@ The app lists these too, under Settings, "Sounds and credits".
 | What | Source | Licence |
 |---|---|---|
 | Towns and cities (`src/core/place/cities.generated.json`) | [GeoNames](https://www.geonames.org/), changed: shortened and reformatted | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Lettering in the opening (`assets/opening.png`, `tools/opening`) | [Arabic Book Editorial Marks](https://github.com/baalwi-heritage/arabic-book-editorial-marks) and [Arabic Honorific Ligatures](https://github.com/baalwi-heritage/arabic-honorific-ligatures) by Ba Alawi Masters Heritage Trust, changed: letters cut, joined, resized and arranged into a new sentence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Drawing the opening | [React Native Skia](https://github.com/Shopify/react-native-skia), with Google's [Skia](https://skia.org) | MIT; BSD 3-Clause |
 | Prayer time calculation | [adhan-js](https://github.com/batoulapps/adhan-js) | MIT |
 | Magnetic north | World Magnetic Model 2025, NOAA NCEI and British Geological Survey | Public domain |
 | App framework | Expo, React Native and the packages in `package.json` | Mostly MIT; see each package |

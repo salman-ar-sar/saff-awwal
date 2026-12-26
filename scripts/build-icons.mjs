@@ -52,9 +52,10 @@ const layer = (mono) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10
   [-2, -1, 0, 1, 2, 3, 4, 5, 6].map((i) =>
     `<rect x="${18.3 + i * 14.4}" y="42" width="13.7" height="23" rx="1" fill="url(#f)"/><rect x="${18.3 + i * 14.4}" y="66" width="13.7" height="44" rx="1" fill="${mono ?? '#FFE1D6'}" opacity="${mono ? 0.16 : 0.1}"/>`).join('')
 }<rect y="34" width="108" height="8.6" fill="${mono ?? '#FFF3EA'}"/></svg>`;
-/** The splash screen: the same row, complete in itself, on the carpet's colour. */
+/** The splash screen: the same row, complete in itself. Its paler places are already mixed
+ * with the carpet's #4E1423, because Expo's Android copies of a see-through colour come out too dark. */
 const SPLASH = svg(`<g fill="#FFF3EA"><rect x="252" y="350" width="520" height="66" rx="20"/>${
-  [0, 1, 2, 3, 4].map((i) => `<rect x="${252 + i * 106}" y="434" width="96" height="176" rx="12" opacity=".6"/><rect x="${252 + i * 106}" y="628" width="96" height="84" rx="12" opacity=".24"/>`).join('')}</g>`);
+  [0, 1, 2, 3, 4].map((i) => `<rect x="${252 + i * 106}" y="434" width="96" height="176" rx="12" fill="#B89A9A"/><rect x="${252 + i * 106}" y="628" width="96" height="84" rx="12" fill="#784A53"/>`).join('')}</g>`);
 
 const jobs = [
   ...Object.entries(LINE).flatMap(([name, body]) => [1, 2, 3].map((s) => ({ file: `icons/${name}${s === 1 ? '' : `@${s}x`}.png`, size: 24 * s, svg: line(body) }))),

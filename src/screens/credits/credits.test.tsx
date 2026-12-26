@@ -38,6 +38,7 @@ test('every approved sound is credited with its source and licence, and no other
 test('the town list, the magnetic model and the software are credited', async () => {
   await show();
   expect(screen.getByText(/GeoNames .*CC BY 4\.0/)).toBeOnTheScreen();
+  expect(screen.getByText(/^Made from Thuluth artwork by Ba Alawi Masters Heritage Trust .*CC BY 4\.0/)).toBeOnTheScreen();
   expect(screen.getByText(/^World Magnetic Model 2025, NOAA/)).toBeOnTheScreen();
   expect(screen.getByText(/^There is no Adhan recording/)).toBeOnTheScreen();
   for (const p of SOFTWARE) expect(screen.getByText(p.name)).toBeOnTheScreen();
@@ -54,7 +55,7 @@ test('on Android, the text reader is credited with its terms', async () => {
 });
 
 const flat = (text: string) => text.replace(/\s+/g, ' ').trim();
-test.each(SOFTWARE.filter((p) => p.name !== 'SQLite'))('$name is credited as its own licence asks', ({ name, licence, copyright }) => {
+test.each(SOFTWARE.filter((p) => p.licence === 'MIT'))('$name is credited as its own licence asks', ({ name, licence, copyright }) => {
   const folder = join(__dirname, '../../../node_modules', name);
   expect(JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8')).license).toBe(licence);
   const file = ['LICENSE', 'LICENSE.md'].map((f) => join(folder, f)).find((f) => existsSync(f))!;

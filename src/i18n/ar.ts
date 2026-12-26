@@ -1016,6 +1016,7 @@ export const ar: Messages = {
   'credits.source': 'المصدر: {text}',
   'credits.licence': 'الترخيص: {text}',
   'credits.adhan': 'لا يوجد تسجيل للأذان في التطبيق بعد. لن يُضاف تسجيل إلا بإذن واضح باستخدامه.',
+  'credits.lettering': 'الخط في افتتاحية التطبيق',
   'credits.data': 'البيانات',
   'credits.cities': 'المدن والبلدات',
   'credits.magnetic': 'الشمال المغناطيسي لاتجاه القبلة',
@@ -1023,6 +1024,7 @@ export const ar: Messages = {
   'credits.software.body': 'بُني التطبيق على عمل آخرين. شكرًا لكل من أسهم فيه.',
   'credits.reader': 'قراءة الجداول المطبوعة على أندرويد',
   'credits.mit': 'ترخيص MIT',
+  'credits.bsd': 'ترخيص BSD الخاص بـ Skia',
 
   // Calendar column headings; full names come from core/zone
   'weekdayShort.0': 'أحد',

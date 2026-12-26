@@ -958,6 +958,7 @@ export const en = {
   'credits.source': 'Source: {text}',
   'credits.licence': 'Licence: {text}',
   'credits.adhan': 'There is no Adhan recording in the app yet. One will be added only with clear permission to use it.',
+  'credits.lettering': 'Lettering in the opening',
   'credits.data': 'Data',
   'credits.cities': 'Towns and cities',
   'credits.magnetic': 'Magnetic north, for the Qibla',
@@ -965,6 +966,7 @@ export const en = {
   'credits.software.body': 'The app is built with the work of others. Thank you to everyone who made these.',
   'credits.reader': 'Reading printed timetables on Android',
   'credits.mit': 'The MIT licence',
+  'credits.bsd': 'The BSD licence, for Skia',
 
   // Calendar column headings; full names come from core/zone
   'weekdayShort.0': 'Sun',

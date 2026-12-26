@@ -68,3 +68,9 @@ Gemini Helium (12 findings) and DeepSeek V4.1 Flash (10). Accepted and fixed in 
   - Where the sun does not get low enough, Fajr and Isha stay blank unless the user chose a high-latitude rule. Moonsighting Committee is the exception: its own seasonal rule is part of the method.
   - An Iqama with one clock time or one gap becomes a rule. Where it changed once, the later one is the rule and the other dates keep their printed time. One that keeps changing gets no rule, only its printed times.
   - The user can keep the timetable instead, and can stop following the method later.
+- The opening (owner, 2026-12-26): the launch mark fills its front row, then the Imam's words "أتموا الصف الأول فالأول" are written in Thuluth. It plays the first time the app starts each day, ends with a tap, and never plays after a reminder, a widget or a link.
+  - The lettering is made from Ba Alawi Masters Heritage Trust's artwork (CC BY 4.0), credited in the app and in `NOTICES.md`. How it was made: `tools/opening`.
+  - React Native Skia draws it, with the owner's agreement. It adds about 14 MB to the Android app. It is loaded only when the opening will play, and if it fails the app opens without it.
+  - The owner has confirmed that the lettering and its vowel marks were checked (2026-12-26).
+  - With Reduce Motion the finished sentence fades in once. With a screen reader on it does not play.
+  - A start means the app was not already running. Coming back to an app left open does not play it.
