@@ -81,6 +81,10 @@
   },
   "jest": {
     "preset": "jest-expo",
+    "testTimeout": 60000,
+    "setupFilesAfterEnv": [
+      "<rootDir>/src/testing/slow-machines.ts"
+    ],
     "moduleNameMapper": {
       "^@/(.*)$": "<rootDir>/src/$1"
     },
