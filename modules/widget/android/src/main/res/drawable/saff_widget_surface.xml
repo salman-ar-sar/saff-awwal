@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+  <solid android:color="@color/saff_widget_surface" />
+  <corners android:radius="@dimen/saff_widget_corner" />
+</shape>

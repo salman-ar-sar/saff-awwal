@@ -1,0 +1,4 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+  android:clipToOutline="true" android:background="@drawable/saff_widget_carpet" android:orientation="vertical">
+  <include layout="@layout/saff_widget_next" />
+</LinearLayout>

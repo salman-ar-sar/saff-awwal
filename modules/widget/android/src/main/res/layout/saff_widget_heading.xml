@@ -1,0 +1,13 @@
+<!-- Headings and times end at the physical right in both languages, as in the app. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+  android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="7dp" android:importantForAccessibility="noHideDescendants">
+  <TextView android:id="@+id/saff_widget_name" android:layout_width="0dp" android:layout_height="wrap_content"
+    android:textColor="@color/saff_widget_text_muted" android:textSize="13dp" android:fontFamily="sans-serif-medium" android:fontFeatureSettings="tnum"
+    android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:gravity="start" android:textAlignment="viewStart" android:layout_weight="1.6" />
+  <TextView android:id="@+id/saff_widget_adhan" android:layout_width="0dp" android:layout_height="wrap_content"
+    android:textColor="@color/saff_widget_text_muted" android:textSize="13dp" android:fontFeatureSettings="tnum"
+    android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:gravity="right" android:layout_weight="1" />
+  <TextView android:id="@+id/saff_widget_iqama_heading" android:layout_width="0dp" android:layout_height="wrap_content"
+    android:textColor="@color/saff_widget_text_muted" android:textSize="13dp" android:fontFeatureSettings="tnum"
+    android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:gravity="right" android:layout_weight="1" />
+</LinearLayout>

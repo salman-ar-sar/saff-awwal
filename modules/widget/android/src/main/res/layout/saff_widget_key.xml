@@ -1,0 +1,9 @@
+<!-- What the colour and the dashes in the table mean. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingHorizontal="7dp" android:importantForAccessibility="noHideDescendants">
+  <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="start|center_vertical" android:orientation="vertical">
+    <TextView android:id="@+id/saff_widget_cell" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:textColor="@color/saff_widget_estimate" android:textSize="14dp" android:textStyle="bold" android:fontFeatureSettings="tnum"
+      android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:gravity="start" />
+    <ImageView android:layout_width="match_parent" android:layout_height="2dp" android:layout_marginTop="0dp" android:src="@drawable/saff_widget_dash" android:scaleType="fitXY" android:importantForAccessibility="no" />
+  </LinearLayout>
+</FrameLayout>

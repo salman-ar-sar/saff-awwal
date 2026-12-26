@@ -1,0 +1,4 @@
+<resources>
+  <dimen name="saff_widget_corner">@android:dimen/system_app_widget_background_radius</dimen>
+  <dimen name="saff_widget_row_margin">0dp</dimen>
+</resources>

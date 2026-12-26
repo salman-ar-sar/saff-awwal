@@ -1,0 +1,11 @@
+<resources>
+  <color name="saff_widget_surface">#221A1D</color>
+  <color name="saff_widget_text">#F8F1EF</color>
+  <color name="saff_widget_text_muted">#BCADB0</color>
+  <color name="saff_widget_estimate">#8FD0E4</color>
+  <color name="saff_widget_band">#33191F</color>
+  <color name="saff_widget_mark">#FFD9CA</color>
+  <color name="saff_widget_carpet_top">#31101A</color>
+  <color name="saff_widget_carpet_bottom">#5F1C2E</color>
+  <color name="saff_widget_on_carpet_soft">#FFD9CA</color>
+</resources>

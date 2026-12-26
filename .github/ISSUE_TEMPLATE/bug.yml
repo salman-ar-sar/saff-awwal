@@ -1,0 +1,15 @@
+name: Something else is broken
+description: A crash, a reminder that didn't come, or a screen that looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can we see it ourselves? }
+  - type: input
+    id: phone
+    attributes: { label: Phone and system version }
+    validations: { required: true }

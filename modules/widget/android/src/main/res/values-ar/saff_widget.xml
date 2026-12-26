@@ -1,0 +1,22 @@
+<resources>
+  <string name="saff_widget_name">صفّ أوّل</string>
+  <string name="saff_widget_about">الصلاة القادمة في مسجدك، والوقت المتبقي لها.</string>
+  <string name="saff_widget_add">أضف مسجدك</string>
+  <string name="saff_widget_sample_label">إقامة العصر</string>
+  <string name="saff_widget_sample_in">بعد 12:00</string>
+  <string name="saff_widget_sample_date">16 رجب 1448 هـ</string>
+  <string name="saff_widget_next_name">الصلاة القادمة</string>
+  <string name="saff_widget_day_name">اليوم كاملًا بعرض الشاشة</string>
+  <string name="saff_widget_day_about">كل أوقات الأذان والإقامة بعرض الشاشة، مع الوقت المتبقي للوقت القادم.</string>
+  <string name="saff_widget_slim_name">الصلاة القادمة في سطر</string>
+  <string name="saff_widget_slim_about">الأذان أو الإقامة القادمة والوقت المتبقي، في سطر واحد.</string>
+  <string name="saff_widget_table_name">اليوم كاملًا في جدول</string>
+  <string name="saff_widget_table_about">الصلاة القادمة فوق جدول اليوم.</string>
+  <string name="saff_widget_sample_adhan">الأذان</string>
+  <string name="saff_widget_sample_iqama">الإقامة</string>
+  <string name="saff_widget_sample_fajr">الفجر</string>
+  <string name="saff_widget_sample_dhuhr">الظهر</string>
+  <string name="saff_widget_sample_asr">العصر</string>
+  <string name="saff_widget_sample_maghrib">المغرب</string>
+  <string name="saff_widget_sample_isha">العشاء</string>
+</resources>

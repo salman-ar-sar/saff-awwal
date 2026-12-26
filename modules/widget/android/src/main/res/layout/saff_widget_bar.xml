@@ -1,0 +1,21 @@
+<!-- The next time and how long is left, side by side. Its place in each widget gives it the carpet. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal"
+    android:gravity="center_vertical" android:paddingHorizontal="14dp" android:paddingVertical="2dp">
+    <LinearLayout android:id="@+id/saff_widget_spoken" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:screenReaderFocusable="true">
+      <TextView android:id="@+id/saff_widget_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/saff_widget_on_carpet" android:textSize="13dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" android:gravity="start" android:importantForAccessibility="noHideDescendants" />
+      <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:importantForAccessibility="noHideDescendants">
+        <TextView android:id="@+id/saff_widget_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+          android:textColor="@color/saff_widget_on_carpet" android:textSize="24dp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" android:gravity="start" android:letterSpacing="-0.02" />
+        <ImageView android:id="@+id/saff_widget_time_dash" android:layout_width="match_parent" android:layout_height="2dp" android:src="@drawable/saff_widget_dash_carpet" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
+      </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:orientation="vertical" android:gravity="end">
+      <Chronometer android:id="@+id/saff_widget_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/saff_widget_on_carpet" android:textSize="16dp" android:fontFamily="sans-serif-medium" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" />
+      <TextView android:id="@+id/saff_widget_dates" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+        android:textColor="@color/saff_widget_on_carpet_soft" android:textSize="12dp" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" />
+    </LinearLayout>
+  </LinearLayout>
+</merge>

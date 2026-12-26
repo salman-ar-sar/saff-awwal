@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["SaffWidgetModule"], "podspecPath": "SaffWidgetPort.podspec" },
+  "android": { "modules": ["com.saffawwal.widget.SaffWidgetModule"] }
+}

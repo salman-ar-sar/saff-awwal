@@ -1,0 +1,11 @@
+<!-- What the two lines of times are, and above them what the colour and the dashes mean, where there are any. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="wrap_content" android:layout_height="match_parent" android:paddingStart="6dp" android:paddingEnd="6dp" android:orientation="vertical" android:importantForAccessibility="noHideDescendants">
+  <FrameLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1">
+    <LinearLayout android:id="@+id/saff_widget_estimate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="start|center_vertical" android:orientation="vertical">
+      <TextView android:id="@+id/saff_widget_cell" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/saff_widget_estimate" android:textSize="11dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" />
+      <ImageView android:layout_width="match_parent" android:layout_height="2dp" android:src="@drawable/saff_widget_dash" android:scaleType="fitXY" android:importantForAccessibility="no" />
+    </LinearLayout>
+  </FrameLayout>
+  <TextView android:id="@+id/saff_widget_adhan" android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:gravity="start|center_vertical" android:textColor="@color/saff_widget_text_muted" android:textSize="12dp" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" />
+  <TextView android:id="@+id/saff_widget_iqama_heading" android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:gravity="start|center_vertical" android:textColor="@color/saff_widget_text_muted" android:textSize="12dp" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" />
+</LinearLayout>

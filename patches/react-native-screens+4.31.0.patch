@@ -1,0 +1,14 @@
+diff --git a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.kt b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.kt
+index a64725b..72fda8f 100644
+--- a/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.kt
++++ b/node_modules/react-native-screens/android/src/main/java/com/swmansion/rnscreens/ScreenStackHeaderConfig.kt
+@@ -243,7 +243,8 @@ class ScreenStackHeaderConfig(
+         }
+         val isTop = stack.topScreen == parent
+ 
+-        if (!isAttachedToWindow || !isTop || isDestroyed) {
++        // Views of a screen on its way out still belong to the toolbar, so adding them again throws (PR 3777).
++        if (!isAttachedToWindow || !isTop || isDestroyed || screen?.isBeingRemoved == true) {
+             return
+         }
+ 

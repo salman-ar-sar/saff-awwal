@@ -1,0 +1,14 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item>
+    <shape>
+      <solid android:color="@color/saff_widget_band" />
+      <corners android:radius="6dp" />
+    </shape>
+  </item>
+  <item android:height="3dp" android:gravity="top|fill_horizontal">
+    <shape>
+      <solid android:color="@color/saff_widget_mark" />
+      <corners android:radius="1.5dp" />
+    </shape>
+  </item>
+</layer-list>

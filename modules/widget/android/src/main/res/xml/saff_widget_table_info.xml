@@ -1,0 +1,13 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+  android:description="@string/saff_widget_table_about"
+  android:initialLayout="@layout/saff_widget_message"
+  android:minWidth="250dp"
+  android:minHeight="250dp"
+  android:minResizeWidth="250dp"
+  android:minResizeHeight="140dp"
+  android:previewLayout="@layout/saff_widget_preview_table"
+  android:resizeMode="horizontal|vertical"
+  android:targetCellWidth="4"
+  android:targetCellHeight="4"
+  android:updatePeriodMillis="0"
+  android:widgetCategory="home_screen" />

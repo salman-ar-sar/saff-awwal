@@ -1,0 +1,4 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+  <gradient android:angle="270" android:startColor="@color/saff_widget_carpet_top" android:endColor="@color/saff_widget_carpet_bottom" />
+  <corners android:radius="@dimen/saff_widget_corner" />
+</shape>

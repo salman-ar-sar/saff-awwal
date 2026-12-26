@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/saff_widget_row" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+  android:orientation="vertical" android:gravity="center_horizontal" android:background="@drawable/saff_widget_band_top" android:screenReaderFocusable="true">
+  <FrameLayout android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:importantForAccessibility="noHideDescendants">
+    <TextView android:id="@+id/saff_widget_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+      android:textColor="@color/saff_widget_text" android:textSize="12dp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFeatureSettings="tnum" />
+  </FrameLayout>
+  <FrameLayout android:id="@+id/saff_widget_adhan_slot" android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:importantForAccessibility="noHideDescendants" />
+  <FrameLayout android:id="@+id/saff_widget_iqama_slot" android:layout_width="wrap_content" android:layout_height="0dp" android:layout_weight="1" android:importantForAccessibility="noHideDescendants" />
+</LinearLayout>

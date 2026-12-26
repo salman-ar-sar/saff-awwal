@@ -1,0 +1,19 @@
+{
+  "source": "Photos of two LED boards in South India, read by eye. The photos are not published.",
+  "note": "Adhan times. Where the masjids are is not known, so the test works a location out from the other dates. null: blank on the board.",
+  "tz": "Asia/Kolkata",
+  "columns": ["date", "fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"],
+  "boards": {
+    "Board A": [
+      ["2026-07-06", null, "06:09", "12:34", "15:58", "18:57", "20:14"],
+      ["2026-12-10", "05:14", "06:38", "12:23", "15:39", "18:06", "19:20"],
+      ["2026-12-19", "05:19", "06:43", "12:27", "15:43", "18:10", "19:25"],
+      ["2026-12-22", "05:20", "06:44", "12:29", "15:45", "18:12", "19:26"]
+    ],
+    "ECB2": [
+      ["2026-05-16", "04:43", "06:03", "12:24", "15:45", "18:42", "19:57"],
+      ["2026-06-21", "04:41", "06:04", "12:29", "15:56", "18:51", "20:08"],
+      ["2026-09-12", "04:59", "06:14", "12:24", "15:35", "18:31", "19:40"]
+    ]
+  }
+}

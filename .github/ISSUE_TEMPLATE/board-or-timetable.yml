@@ -1,0 +1,25 @@
+name: Board or timetable
+description: A board or printed timetable that the app can't read
+title: "Can't read: "
+labels: [scanning]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please crop out people, phone numbers and anything private before you add a photo.
+  - type: textarea
+    id: photo
+    attributes: { label: Photo, description: "Drag the picture here. The original is better than one sent through WhatsApp." }
+    validations: { required: true }
+  - type: textarea
+    id: times
+    attributes: { label: What does it say?, description: "The date and times as you read them. We check the app against this." }
+  - type: input
+    id: phone
+    attributes: { label: Phone and system version }
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Permission
+      options:
+        - label: I took this photo, or may share it, and the project may keep it as a test.
+          required: true

@@ -1,0 +1,3 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/saff_widget_cell" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  android:textColor="@color/saff_widget_text" android:textSize="14dp" android:textStyle="bold" android:fontFeatureSettings="tnum"
+  android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:gravity="start" android:layout_gravity="right|center_vertical" />

@@ -1,0 +1,22 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.saffawwal.clockchanges'
+version = '1.0.0'
+
+android {
+  namespace 'com.saffawwal.clockchanges'
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+def notificationsVersion = new groovy.json.JsonSlurper().parse(file("$rootDir/../node_modules/expo-notifications/package.json")).version
+
+dependencies {
+  // Already in the app, prebuilt; Rearm.kt calls it.
+  compileOnly "host.exp.exponent:expo.modules.notifications:${notificationsVersion}"
+}

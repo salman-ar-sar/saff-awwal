@@ -1,0 +1,35 @@
+name: Wrong time
+description: The app shows a time that your masjid doesn't
+title: "Wrong time: "
+labels: [wrong time]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out anything you don't want public. A town is enough; we don't need your masjid's name.
+  - type: input
+    id: which
+    attributes: { label: Which prayer and date?, placeholder: "Asr Iqama, 14 March 2027" }
+    validations: { required: true }
+  - type: input
+    id: shown
+    attributes: { label: What does the app show?, placeholder: "16:20, marked Estimate" }
+    validations: { required: true }
+  - type: input
+    id: right
+    attributes: { label: What does your masjid show?, placeholder: "16:25" }
+    validations: { required: true }
+  - type: dropdown
+    id: marked
+    attributes:
+      label: Was the time marked as an estimate?
+      options: ["Yes", "No", "I don't know"]
+    validations: { required: true }
+  - type: input
+    id: town
+    attributes: { label: Town and country }
+  - type: input
+    id: phone
+    attributes: { label: Phone and system version, placeholder: "Pixel 8, Android 16" }
+  - type: textarea
+    id: more
+    attributes: { label: Anything else? }

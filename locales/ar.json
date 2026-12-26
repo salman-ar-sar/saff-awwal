@@ -1,0 +1,10 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "صفّ أوّل",
+    "NSLocationWhenInUseUsageDescription": "يُستخدم مرة واحدة، عندما تطلب ذلك، لتحديد موقع مسجدك. ويبقى على هذا الجهاز.",
+    "NSCameraUsageDescription": "تُستخدم عند مسح لوحة أوقات الصلاة. تبقى الصورة على هذا الجهاز."
+  },
+  "android": {
+    "app_name": "صفّ أوّل"
+  }
+}

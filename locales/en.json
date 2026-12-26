@@ -1,0 +1,10 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Saff Awwal",
+    "NSLocationWhenInUseUsageDescription": "Used once, when you ask, to set your masjid's location. It stays on this device.",
+    "NSCameraUsageDescription": "Used when you scan a prayer times board. The photo stays on this device."
+  },
+  "android": {
+    "app_name": "Saff Awwal"
+  }
+}

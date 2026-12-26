@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Saff Awwal",
+    "slug": "saff-awwal",
+    "scheme": "saffawwal",
+    "version": "0.1.0",
+    "locales": { "en": "./locales/en.json", "ar": "./locales/ar.json" },
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.saffawwal.app",
+      "entitlements": { "com.apple.security.application-groups": ["group.com.saffawwal.app"] }
+    },
+    "android": {
+      "package": "com.saffawwal.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#4E1423",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "allowBackup": false,
+      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "./plugins/with-offline-release",
+      "./plugins/with-alerts",
+      "expo-background-task",
+      ["expo-localization", { "supportedLocales": ["en", "ar"] }],
+      ["expo-splash-screen", { "backgroundColor": "#4E1423", "image": "./assets/splash-icon.png", "imageWidth": 160 }],
+      ["expo-location", {
+        "locationWhenInUsePermission": "Used once, when you ask, to set your masjid's location. It stays on this device.",
+        "locationAlwaysPermission": false,
+        "locationAlwaysAndWhenInUsePermission": false,
+        "isAndroidBackgroundLocationEnabled": false,
+        "isIosBackgroundLocationEnabled": false
+      }],
+      ["expo-image-picker", {
+        "cameraPermission": "Used when you scan a prayer times board. The photo stays on this device.",
+        "photosPermission": false,
+        "microphonePermission": false
+      }],
+      "expo-sharing",
+      "@bacons/apple-targets"
+    ],
+    "extra": { "supportsRTL": true },
+    "experiments": { "typedRoutes": true }
+  }
+}

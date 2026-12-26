@@ -1,0 +1,19 @@
+{
+  "platforms": [
+    "apple",
+    "android"
+  ],
+  "apple": {
+    "modules": [
+      "AlertSoundsModule"
+    ],
+    "podspecPath": "ClockChanges.podspec"
+  },
+  "android": {
+    "modules": [
+      "com.saffawwal.clockchanges.ClockChangesModule",
+      "com.saffawwal.clockchanges.AlertSoundsModule",
+      "com.saffawwal.clockchanges.DownloadsModule"
+    ]
+  }
+}
