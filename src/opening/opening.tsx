@@ -99,7 +99,8 @@ function Playing({ size, image, effect, still, appReady, onShown, onDone }: Open
   const style = useAnimatedStyle(() => ({ opacity: shown.get() }));
   return (
     <Animated.View style={[StyleSheet.absoluteFill, styles.carpet, style]}>
-      <Canvas style={StyleSheet.absoluteFill} opaque={false}>
+      {/* sRGB, as the splash screen and the app are: an iPhone's own wide colour would make the carpet jump. */}
+      <Canvas style={StyleSheet.absoluteFill} opaque={false} colorSpace="srgb">
         <Fill>
           <Shader source={effect} uniforms={uniforms}>
             <ImageShader image={image} fit="none" tx="clamp" ty="clamp" sampling={LINEAR} />

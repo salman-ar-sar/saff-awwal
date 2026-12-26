@@ -19,6 +19,7 @@ import type { AppSettings, Masjid } from '@/data/contract';
 import { useStore, useStoreQuery } from '@/hooks/store-provider';
 import { useMasjidName } from '@/hooks/use-masjid-name';
 import { restartApp, useLocale } from '@/i18n';
+import { openingWhen, setOpeningWhen, type OpeningWhen } from '@/opening/once-a-day';
 import { useReminders } from '@/services/reminders-hook';
 import { widgetPort } from '@/services/widget';
 import { spacing } from '@/theme';
@@ -70,6 +71,7 @@ export function SettingsScreen() {
                     choices={(['system', 'en', 'ar'] as const).map((value) => ({ value, label: t(`settings.language.${value}`) }))}
                   />
                 </Setting>
+                <OpeningSetting />
               </Card>
               {restartNeeded && (
                 <Notice title={t('settings.restart.title')}>
@@ -93,6 +95,27 @@ export function SettingsScreen() {
         )}
       </QueryView>
     </Screen>
+  );
+}
+
+function OpeningSetting() {
+  const { t } = useLocale();
+  const [when, setWhen] = useState(openingWhen);
+  const choose = (next: OpeningWhen) => {
+    try {
+      setOpeningWhen(next);
+      setWhen(next);
+    } catch {
+      showFailure(t, 'save');
+    }
+  };
+  return (
+    <Setting title={t('settings.opening')}>
+      <Segmented
+        label={t('settings.opening')} value={when} onChange={choose}
+        choices={(['daily', 'always'] as const).map((value) => ({ value, label: t(`settings.opening.${value}`) }))}
+      />
+    </Setting>
   );
 }
 

@@ -73,4 +73,5 @@ Gemini Helium (12 findings) and DeepSeek V4.1 Flash (10). Accepted and fixed in 
   - React Native Skia draws it, with the owner's agreement. It adds about 14 MB to the Android app. It is loaded only when the opening will play, and if it fails the app opens without it.
   - The owner has confirmed that the lettering and its vowel marks were checked (2026-12-26).
   - With Reduce Motion the finished sentence fades in once. With a screen reader on it does not play.
+  - Settings can make it play on every start instead (owner, 2026-12-26). The choice is a small file beside the database, because it is needed before the database opens, so it is not in the app's backup files.
   - A start means the app was not already running. Coming back to an app left open does not play it.

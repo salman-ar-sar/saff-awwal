@@ -31,7 +31,12 @@ export default function RootLayout() {
   }, []);
   const done = useCallback(() => setOpening(false), []);
   useEffect(() => {
-    if (appReady && !opening) hideSplash();
+    if (!appReady || opening) return;
+    // Ready means rendered, not yet on the glass: hidden at once, the splash screen gave way to a black flash on iPhone.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(hideSplash);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [appReady, opening]);
   return (
     <>
