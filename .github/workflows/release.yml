@@ -1,0 +1,104 @@
+name: Release APK
+# A tag like v0.1.0 builds, signs and publishes the APK. A pull request that touches the build, or "Run workflow", only builds it.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/release.yml', 'plugins/**', 'modules/**', 'app.json', 'package-lock.json']
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref_type == 'tag'
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 17
+      - name: Version
+        id: version
+        run: |
+          VERSION=$(node -p "require('./app.json').expo.version")
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]{1,2}\.[0-9]{1,2}$ ]] || { echo "::error::$VERSION in app.json is not like 1.2.3"; exit 1; }
+          [ "$VERSION" = "$(node -p "require('./package.json').version")" ] || { echo "::error::app.json and package.json have different versions"; exit 1; }
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VERSION" ]; then echo "::error::The tag is $GITHUB_REF_NAME but app.json says $VERSION"; exit 1; fi
+          # 1.2.3 becomes 10203, so Android sees every new version as newer.
+          node -e "const f='app.json',a=require('./'+f),[x,y,z]=a.expo.version.split('.').map(Number);a.expo.android.versionCode=x*10000+y*100+z;require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - run: npm ci
+      - run: npx expo prebuild --platform android --no-install
+        env:
+          CI: 1
+      - run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
+        working-directory: android
+      - name: It must not be able to use the internet
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          "$AAPT" dump badging "$APK" | grep -E '^(package|native-code)'
+          "$AAPT" dump permissions "$APK" | tee permissions.txt
+          "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > manifest.txt
+          grep -q 'com.saffawwal.app' manifest.txt
+          if grep -E 'permission\.(INTERNET|ACCESS_NETWORK_STATE)' permissions.txt; then echo "::error::The APK asks for the network"; exit 1; fi
+          if grep TransportBackendDiscovery manifest.txt; then echo "::error::Google's usage reports are back in the APK"; exit 1; fi
+          mv "$APK" app.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-build
+          path: app.apk
+          retention-days: 7
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+  # The key is only in this job. It runs no code from npm.
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-build
+      - name: Sign
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          [ -n "$SIGNING_KEY" ] && [ -n "$SIGNING_PASSWORD" ] || { echo "::error::No signing key. Run scripts/make-signing-key.sh once."; exit 1; }
+          trap 'rm -f "$RUNNER_TEMP/key.jks"' EXIT
+          base64 -d <<< "$SIGNING_KEY" > "$RUNNER_TEMP/key.jks"
+          SIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$SIGNER" sign --ks "$RUNNER_TEMP/key.jks" --ks-key-alias saffawwal --ks-pass env:SIGNING_PASSWORD --out "saff-awwal-$VERSION.apk" app.apk
+          "$SIGNER" verify --print-certs "saff-awwal-$VERSION.apk" | tee certificate.txt
+          if grep -q 'Android Debug' certificate.txt; then echo "::error::Signed with the debug key"; exit 1; fi
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          APK="saff-awwal-$VERSION.apk"
+          {
+            echo "For 64-bit ARM Android phones. Download \`$APK\` and open it on the phone."
+            echo; echo '```'; sha256sum "$APK"; grep 'SHA-256' certificate.txt | head -1; echo '```'
+          } > notes.md
+          [[ "$VERSION" == 0.* ]] && PRE=--prerelease || PRE=
+          gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --title "Saff Awwal $VERSION" --notes-file notes.md --generate-notes $PRE

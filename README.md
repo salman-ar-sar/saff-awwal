@@ -57,7 +57,7 @@ npm install
 npx expo run:android   # or: npx expo run:ios
 ```
 
-Expo Go can't run it, because the app has its own native code. For a release APK that you can put on your phone (64-bit ARM):
+Expo Go can't run it, because the app has its own native code. Version tags build a signed APK and put it under [Releases](https://github.com/salman-ar-sar/saff-awwal/releases): see [Releasing](docs/RELEASING.md). To build one yourself for your phone (64-bit ARM):
 
 ```bash
 npx expo prebuild --platform android
