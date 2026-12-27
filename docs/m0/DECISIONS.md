@@ -75,3 +75,4 @@ Gemini Helium (12 findings) and DeepSeek V4.1 Flash (10). Accepted and fixed in 
   - With Reduce Motion the finished sentence fades in once. With a screen reader on it does not play.
   - Settings can make it play on every start instead (owner, 2026-12-26). The choice is a small file beside the database, because it is needed before the database opens, so it is not in the app's backup files.
   - A start means the app was not already running. Coming back to an app left open does not play it.
+- Release APKs are built by GitHub Actions from a version tag, not by EAS (2026-12-27): free without a monthly limit for a public repository, and no Expo account. The signing key is in a separate job that runs no npm code.

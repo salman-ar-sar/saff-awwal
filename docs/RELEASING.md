@@ -4,37 +4,25 @@ Checked on 26 December 2026. Store rules change, so open the links before each s
 
 ## 1. The signing key, once
 
-Android only updates an app if the new version is signed with the same key. **If the key is lost, nobody can update; they must delete the app and lose their times.** Make it once, keep two copies outside the computer, and never put it in this repository.
+Android only updates an app if the new version is signed with the same key. **If the key is lost, nobody can update; they must delete the app and lose their times.**
 
 ```bash
-keytool -genkeypair -v -keystore ~/keys/saff-awwal.jks -alias saffawwal -keyalg RSA -keysize 4096 -validity 10000
+bash scripts/make-signing-key.sh
 ```
+
+It makes the key and its password in `~/keys/saff-awwal`, outside this repository, and gives them to GitHub's `release` environment, which only version tags may use. GitHub cannot give the key back, so keep two copies of that folder away from the computer.
 
 ## 2. A release on GitHub
 
-1. Raise `version` in `app.json` and `package.json`, and set `android.versionCode` in `app.json` to one more than the last release.
+1. Raise `version` in `app.json` and `package.json`. Android's own version number is worked out from it.
 2. Run every check in [CONTRIBUTING.md](../CONTRIBUTING.md), then try the build on a real phone: scan, reminders overnight, widget, backup and restore, and an update over the last release.
-3. Build:
-
-   ```bash
-   npx expo prebuild --platform android
-   cd android
-   read -rs KEY_PASSWORD
-   ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a \
-     -Pandroid.injected.signing.store.file="$HOME/keys/saff-awwal.jks" \
-     -Pandroid.injected.signing.store.password="$KEY_PASSWORD" \
-     -Pandroid.injected.signing.key.alias=saffawwal \
-     -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
-   ```
-
-   Add `armeabi-v7a` to the architectures for older phones.
-4. Check it: `apksigner verify --print-certs app-release.apk` must show your certificate, not "Android Debug". `aapt2 dump permissions app-release.apk` must not list `INTERNET`.
-5. Tag and publish:
+3. Commit, push, then tag:
 
    ```bash
    git tag v0.1.0 && git push origin v0.1.0
-   gh release create v0.1.0 saff-awwal-0.1.0.apk --prerelease --notes "..."
    ```
+
+[release.yml](../.github/workflows/release.yml) runs the tests, builds the APK, checks that it cannot use the internet, signs it and publishes it. Versions that start with 0 are marked as a pre-release. To try the build without releasing, press "Run workflow" under Actions; that APK has a debug signature and is only for testing.
 
 People can then install the APK, or add the repository's address to [Obtainium](https://github.com/ImranR98/Obtainium), which tells them about updates.
 
