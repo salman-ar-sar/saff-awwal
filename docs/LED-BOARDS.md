@@ -1,16 +1,17 @@
-# OCR feasibility: results and decision
+# Reading LED boards
 
+The feasibility test from December 2026, before the reader was built. The README has newer results.
 
 ## What we know
 
-**Daily LED boards: feasible, not yet proven.** Real photos, single run of frozen code, reproduced by the orchestrator.
+**Daily LED boards: feasible, not yet proven.** Real photos, single run of frozen code.
 
 | Held-out photos | Times right | Confident but wrong | Placeholders, clocks or dates shown as times |
 |---|---|---|---|
 | New board model (1 photo) | 10 of 12 | 0 | 0 |
 | Known models (4 photos) | 50 of 52 | 0 | 0 |
 
-**Added later the same day:** a ninth photo from the owner (Insat, 22 December, close up), run once on unchanged code: 14 of 14 times right with both the frozen and the tuned reader. The tuned reader got the date; the frozen one missed it. Same board model as before, so it doesn't show how new models will do.
+**Added later the same day:** a ninth photo, close up, run once on unchanged code: 14 of 14 times right with both the frozen and the tuned reader. The tuned reader got the date; the frozen one missed it. Same board model as before, so it doesn't show how new models will do.
 
 For comparison, given our cell positions on all 8 photos (102 fields), Apple Vision read 48 from the raw photos and Tesseract 17.
 
@@ -25,7 +26,7 @@ For comparison, given our cell positions on all 8 photos (102 fields), Apple Vis
 
 About 4.5% of held-out Latin fields were wrong with no flag, all from that one layout. Warnings alone are not enough: review has to be built around it.
 
-## Decision (record 15)
+## Decision
 
 | Job | iOS | Android |
 |---|---|---|
@@ -46,6 +47,3 @@ About 4.5% of held-out Latin fields were wrong with no flag, all from that one l
 3. A value below the confidence threshold is shown empty beside its photo crop, not prefilled.
 4. A detected date is a suggestion. The save button names the date it will save to.
 5. Persian/Urdu digit pages open with every cell marked for checking until the model is proven.
-
-## M4 order of work
-Daily LED first, then Latin monthly, then Arabic-Indic, then Persian/Urdu. Each has its own accuracy figure. The photo set is split by board model or masjid into tuning and locked test halves, and the gate uses the locked half.

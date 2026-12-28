@@ -5,7 +5,7 @@ import { dayLater, gapMinutes, validator } from '.';
 const at = (h: number, m = 0) => h * 60 + m;
 const IST = 'Asia/Kolkata';
 
-// Real boards read from photos in spikes/ocr/ground-truth*.json.
+// Real boards read from photos.
 const insatDec10: DayTimes = {
   adhan: { fajr: at(5, 14), sunrise: at(6, 38), dhuhr: at(12, 23), asr: at(15, 39), maghrib: at(18, 6), isha: at(19, 20) },
   iqama: { fajr: at(5, 39), dhuhr: at(12, 43), asr: at(15, 59), maghrib: at(18, 11), isha: at(19, 40) }, khutbah: at(13, 5),

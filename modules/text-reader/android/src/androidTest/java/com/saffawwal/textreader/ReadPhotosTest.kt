@@ -11,7 +11,7 @@ import java.io.File
 
 /**
  * Reads every <name>.jpg in the app's external files folder and writes <name>.tokens.json beside it. Where
- * <name>.boxes.json exists, it reads those cells into <name>.cells.json. docs/m4/MONTHLY.md has the steps.
+ * <name>.boxes.json exists, it reads those cells into <name>.cells.json. docs/MONTHLY-TIMETABLES.md has the steps.
  */
 @RunWith(AndroidJUnit4::class)
 class ReadPhotosTest {

@@ -5,7 +5,7 @@ import type { Messages } from './types';
  * Lines marked REVIEW(term) hold a religious or interface term where the wording is a real choice.
  */
 export const ar: Messages = {
-  // The app's name, chosen by the owner. Both words are indefinite: no ال.
+  // The app's name. Both words are indefinite: no ال.
   'app.name': 'صفّ أوّل',
 
   // Shared actions

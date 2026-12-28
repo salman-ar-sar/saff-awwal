@@ -24,7 +24,7 @@ test.each(keys)('%s has matching shape and parameters', (key) => {
   }
 });
 
-test('the app name is spelled as the owner chose it', () => {
+test('the app name is spelled as "first row", without the article', () => {
   expect(en['app.name']).toBe('Saff Awwal');
   expect(ar['app.name']).toBe('صفّ أوّل');
 });

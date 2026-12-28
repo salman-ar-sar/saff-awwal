@@ -1,5 +1,5 @@
-"""Scores photo_tool output against the truth files, in the style of spikes/ocr/led/evaluate.py. Standard library only.
-score.py <repo root> <output file>...    Exit code 1 if the bar for the default seed is missed."""
+"""Scores photo_tool output against the truth files. Standard library only.
+score.py <photo folder> <output file>...    Exit code 1 if the bar for the default seed is missed."""
 import json, os, re, sys
 
 ORDER = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
@@ -12,7 +12,7 @@ BAR = {'01-08': 100, '09': 14}      # what the Python prototype gets with its ow
 def truth(root):
     out = {}
     for f in ('ground-truth.json', 'ground-truth-extra.json'):
-        for i, t in json.load(open(f'{root}/spikes/ocr/{f}')).items():
+        for i, t in json.load(open(f'{root}/{f}')).items():
             if i[0] == '_': continue
             e = {f'{p}.{s}': t[p][j] for p in ORDER for j, s in enumerate(('adhan', 'iqama'))}
             e.update({k: t.get(k) for k in KEYS[10:]})

@@ -1,30 +1,36 @@
-# Direction: the front row
+# Design
 
-The app is named after the first row of prayer, so the design is a masjid carpet seen from above: places side by side, in straight rows. **Approved by the owner on 25 December 2026.**
+The app is named after the first row of prayer, so the design is a masjid carpet seen from above: places side by side, in straight rows. The name is "Saff Awwal", صفّ أوّل ("first row"). Both words are indefinite: no "al-" and no ال.
 
-## Changed since approval: read this first
-No token was renamed or removed. `src/theme/tokens.ts` already has every colour below, and its names are the ones to use.
+## Principles
+1. **The times are the design.** Nothing on a screen is louder than the times or the one thing to do next.
+2. **Say where a time came from.** A time the masjid gave and a time the app worked out never look alike.
+3. **Empty is honest.** A missing time is a dash and "Not set". It is never a default, a guess or zero.
+4. **Plain and calm.** No religious clip-art and no motion for its own sake. Words before symbols.
+5. **Everyone reads the same app.** Arabic, large text and screen readers are part of each component, not a later pass.
 
-1. **Home has two views.** The front row is the default. The day line is chosen in Settings. Nothing else in the app differs between them.
-2. **An estimated next time looks estimated.** The big number turns `onCarpetEstimate`, gets a 3-wide dashed underline across its full width, and keeps the word “Estimate” beside the prayer's name. The countdown says “in about 12 minutes”. This depends only on the time being shown: a masjid's own Iqama stays white even when that day's Adhan is an estimate.
-3. **Headings line up with times.** In every times column, headings and times sit in boxes of one fixed width, 2.75 × the time's font size whatever its weight, and both align to the box's physical **right** edge. It is the same in English and Arabic. An estimate chip grows outwards by its own padding and never moves the digits. `day-table.tsx` already does this.
-4. **Home hides the usual AM or PM.** Usual is AM for Fajr and Sunrise, and PM for the rest. Show it when the time is not in the usual half or falls on the next day. Screen readers always hear it. The editor and keypad follow point 5.
-5. **The keypad preselects AM or PM** from the prayer and the hour typed, until the user taps AM or PM themselves:
+Colours and sizes are in `src/theme/tokens.ts`. Screens use components and tokens, never their own colours, sizes or text.
 
-   | Field | Preselected |
-   |---|---|
-   | Fajr, Sunrise | AM |
-   | Dhuhr, Khutbah, Jumu’ah Salah | AM for 10 and 11, otherwise PM |
-   | Asr | PM |
-   | Maghrib | AM for 12, otherwise PM. Northern winters have Maghrib at 3 PM |
-   | Isha | AM for 12, 1, 2 and 3, otherwise PM |
+## Home
+- There are two views. The front row is the default, and the day line is chosen in Settings. Nothing else in the app differs between them.
+- **An estimated next time looks estimated.** The big number turns `onCarpetEstimate`, gets a 3-wide dashed underline across its full width, and keeps the word “Estimate” beside the prayer's name. The countdown says “in about 12 minutes”. This depends only on the time being shown: a masjid's own Iqama stays white even when that day's Adhan is an estimate.
+- **Headings line up with times.** In every times column, headings and times sit in boxes of one fixed width, 2.75 × the time's font size whatever its weight, and both align to the box's physical **right** edge, in English and Arabic. An estimate chip grows outwards by its own padding and never moves the digits.
+- **The usual AM or PM is hidden.** Usual is AM for Fajr and Sunrise, and PM for the rest. It is shown when the time is not in the usual half or falls on the next day. Screen readers always hear it.
 
-   Iqama fields follow their prayer. Hour and minute always start blank. `resolvePicked` still decides which night a time belongs to.
-6. **Keypad typing.** Digits push in from the right: 6, 1, 6 gives 6:16 and 1, 2, 4, 9 gives 12:49. The first key replaces an old value. Next follows board order (Fajr Adhan, Fajr Iqama, to Isha Iqama, then Sunrise and Khutbah), sets the time and moves on. With nothing typed it moves on without setting anything. An impossible time says why and stays.
-7. **Exact location is three rows, not two tiles:** Find in Google Maps, Use my current location, Paste location. Under the first, one small line shows exactly what will be sent: “Opens Google Maps and searches for “Palm Grove Masjid, Vadakara””. It is built from the same name and town as the search itself.
-8. **Paste location** opens a sheet. See its section below.
-9. **Settings has a new row, “Today screen”**, where the view is chosen.
-10. **Android has its own rules.** See “Android” below.
+## The keypad
+It preselects AM or PM from the prayer and the hour typed, until the user taps one:
+
+| Field | Preselected |
+|---|---|
+| Fajr, Sunrise | AM |
+| Dhuhr, Khutbah, Jumu’ah Salah | AM for 10 and 11, otherwise PM |
+| Asr | PM |
+| Maghrib | AM for 12, otherwise PM. Northern winters have Maghrib at 3 PM |
+| Isha | AM for 12, 1, 2 and 3, otherwise PM |
+
+Iqama fields follow their prayer. Hour and minute always start blank. `resolvePicked` decides which night a time belongs to.
+
+Digits push in from the right: 6, 1, 6 gives 6:16 and 1, 2, 4, 9 gives 12:49. The first key replaces an old value. Next follows board order (Fajr Adhan, Fajr Iqama, to Isha Iqama, then Sunrise and Khutbah), sets the time and moves on. With nothing typed it moves on without setting anything. An impossible time says why and stays.
 
 ## The signature
 Between the Adhan and the Iqama, a line of light grows along the front row from the middle outwards, the way a row fills behind the imam. At the Iqama it reaches both edges.
@@ -51,7 +57,7 @@ Between the Adhan and the Iqama, a line of light grows along the front row from 
 | warning / soft | `#7A4A00` / `#FBF0D9` | `#F0C674` / `#33280E` | Can be accepted |
 | danger / soft | `#B3261E` / `#FBE9E7` | `#FF9E92` / `#3F1A17` | Must be fixed |
 
-Warm is the masjid's, cool is the app's guess. `node check-contrast.mjs` calculates every pair: text is 4.7:1 or better, control outlines 3.9:1 or better. It now covers the day line and an estimate on the brightest part of the carpet.
+Warm is the masjid's, cool is the app's guess. `tokens.test.ts` holds text at 4.5:1 or better and control outlines at 3:1, in both schemes.
 
 ## Type
 System fonts: San Francisco and Roboto with their Arabic faces. Tabular figures for every time.
@@ -89,6 +95,17 @@ Anything you press has a shape you can see. Colour alone never means "press me".
 ## Estimates
 Always the word, the cool colour and a dashed line together, at every size, including the big number and widgets. A single estimate in the front row's table is a dashed, tinted chip. When a whole day is estimated, the word goes under each prayer's name, each time gets a dashed underline, and one line says which saved date it came from. In widgets the word has its own line under the number, so a long prayer name still fits.
 
+## Problems
+- An error sits under its field and in the summary at the top. Warnings have their own "Save anyway"; pressing Save again never accepts them.
+- System dialogs are only for losing work, replacing work and failures.
+- Colour never carries meaning alone; a word always goes with it.
+
+## Accessibility and Arabic
+- A time reads as one phrase: "Dhuhr Iqama, 12:45 PM, 20 minutes after Adhan".
+- At large text sizes, Adhan and Iqama stack under the prayer name.
+- Only start/end, never left/right. Clock digits stay left to right, and are Latin in both languages, like most boards.
+- The Arabic still needs a fluent reader.
+
 ## Motion
 - Welcome: the row fills once, 900 ms, ease-out.
 - Front row: each new pair of places fades in over 300 ms.
@@ -98,10 +115,10 @@ Always the word, the cool colour and a dashed line together, at every size, incl
 - Reduce Motion: no fades and no fill; everything appears in its final state.
 
 ## App icon
-A full-width line of light, the front row it falls on, and one row behind, on carpet red. It reads at 40 points. See `frames/icon.png`.
+A full-width line of light, the front row it falls on, and one row behind, on carpet red. It reads at 40 points.
 
 ## The day line
-The second Home view. The same carpet, turned upright: a strip (the runner) down the start side of the day, with the light crossing it at the present moment. The data, wording rules and header are the front row's. Frames: `dayline-*`, `android-dayline-*`.
+The second Home view. The same carpet, turned upright: a strip (the runner) down the start side of the day, with the light crossing it at the present moment. The data, wording rules and header are the front row's.
 
 **Header.** “Asr Iqama at 4:05” at 24, then the countdown at 44/51/700, shrinking to one line. When the time is an estimate, both the time and the countdown turn `onCarpetEstimate` with a dashed underline, and the countdown says “about”.
 
@@ -138,10 +155,8 @@ It is a setting of the phone, not of a masjid. Widgets do not change with it.
 ## Paste location
 A sheet over Add masjid, using the strings already in the app. The field takes focus, so the system's own Paste appears; no clipboard permission or package is needed. It reads the text as soon as it changes.
 - **Understood:** a tick and “About 0.8 km from the centre of Vadakara. Check this looks right for your masjid.” The distance is calculated on the phone from the town already chosen. With no town chosen, show the coordinates only. “Use this location” becomes active.
-- **More than 50 km away:** the same line in `warning`. It can still be used. The 50 is my proposal.
+- **More than 50 km away:** the same line in `warning`. It can still be used.
 - **Not understood:** a `danger` outline, the reason, and what to copy instead. The button stays inactive.
-
-New wording: “Opens Google Maps and searches for “{query}”.” / «يفتح خرائط جوجل ويبحث عن «{query}».» and “About {distance} km from the centre of {town}” / «على بعد {distance} كم تقريبًا من وسط {town}». Arabic is a draft.
 
 ## Android
 Drawn for Android 15 and 16 at 412 × 915 dp. Same colours, type sizes and content; different furniture.
@@ -161,4 +176,4 @@ Drawn for Android 15 and 16 at 412 × 915 dp. Same colours, type sizes and conte
 
 **Back** always undoes the last layer: it closes the keypad or sheet, then asks about unsaved changes with the existing wording, then leaves. In the tabs it goes to Today, then leaves the app. If `predictiveBackGestureEnabled` is turned on, retest the unsaved-changes question first.
 
-**Icon.** Background layer: the carpet. Foreground: the line of light and places, running past all four edges of the 108 canvas so a launcher can move it. One-colour version: the same shapes, places at 60% fading to 18%, back row at 16%. Replace `adaptiveIcon.backgroundColor` in `app.json`, now Expo's pale blue, with `#4E1423`. See `frames/android-icon.png`.
+**Icon.** Background layer: the carpet. Foreground: the line of light and places, running past all four edges of the 108 canvas so a launcher can move it. One-colour version: the same shapes, places at 60% fading to 18%, back row at 16%.

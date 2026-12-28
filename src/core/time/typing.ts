@@ -41,7 +41,7 @@ export function usualPeriod(field: OverrideField): 'am' | 'pm' {
 
 /**
  * Which of AM and PM the number pad starts on. It is shown, can be changed, and only ever saves a tap:
- * resolvePicked still decides which night the time belongs to. From docs/design-review/DIRECTION.md, point 5.
+ * resolvePicked still decides which night the time belongs to. From docs/DESIGN.md, "The keypad".
  */
 export function likelyPeriod(field: OverrideField, hour: number | null): 'am' | 'pm' {
   const near = (...hours: number[]) => hour !== null && hours.includes(hour);

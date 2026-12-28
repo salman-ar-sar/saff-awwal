@@ -110,11 +110,11 @@ it('leaves the file at version 1 and usable if a row would be left pointing nowh
   await d.close();
 });
 
-it('docs/m0/schema.sql describes the migrated database', async () => {
+it('docs/schema.sql describes the migrated database', async () => {
   const migrated = openNodeDriver(':memory:');
   await migrate(migrated);
   const documented = openNodeDriver(':memory:');
-  await exec(documented, readFileSync(join(__dirname, '../../docs/m0/schema.sql'), 'utf8'));
+  await exec(documented, readFileSync(join(__dirname, '../../docs/schema.sql'), 'utf8'));
   const shape = async (d: SqlDriver) =>
     (await all<{ name: string; sql: string }>(d, 'SELECT name, sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY name'))
       .map((r) => `${r.name}: ${r.sql.replace(/--[^\n]*/g, '').replace(/"/g, '').replace(/\s+/g, '')}`);

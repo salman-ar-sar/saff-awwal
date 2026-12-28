@@ -1,4 +1,4 @@
-/** Shared contracts. The copy in docs/m0 is the approved original; this file is the live one. */
+/** Shared contracts. */
 export type Uuid = string;
 export type ServiceDate = string; // YYYY-MM-DD in the masjid's zone
 export type WallMinutes = number; // minutes after 00:00 of the service date; may exceed 1439

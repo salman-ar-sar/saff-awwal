@@ -1,4 +1,4 @@
--- MasjidTimes M0 proposed schema (SQLite). Proposal only; not wired to the app.
+-- The app's database (SQLite) after every migration. A test compares this file with the real one.
 -- Conventions
 --  * id: UUIDv4 text. created_at/updated_at/deleted_at: UTC epoch ms. deleted_at NULL = live.
 --  * service_date: 'YYYY-MM-DD' in the MASJID timezone.
@@ -7,7 +7,7 @@
 --    A wall time becomes an instant only in core/zone, using the IANA zone.
 --  * Uniqueness on soft-deleted tables is a partial index on live rows, so a deleted row never blocks
 --    re-adding. Upserts must repeat the index's WHERE clause.
---  * Rows are soft-deleted, never hard-deleted. Resetting a preference writes the default value, so a
+--  * A deleted date is kept as a hidden row. Deleting a masjid erases its rows. Resetting a preference writes the default value, so a
 --    later sync sees it. adhan_offset, scheduled_alert, scan_draft are local-only and never synced.
 PRAGMA foreign_keys = ON;     -- per connection: the DB opener must run it every time
 PRAGMA user_version = 2;

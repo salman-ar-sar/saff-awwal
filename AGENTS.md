@@ -41,10 +41,11 @@ Docs: https://docs.expo.dev/eas/index.md
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
 ## This project
-- Read `docs/m0/ARCHITECTURE.md`, `docs/m0/DECISIONS.md` and `src/core/types.ts` before changing anything. Prayer times are religious timings: never invent, default or round one. If a rule is unclear, stop and ask.
+- Read `docs/ARCHITECTURE.md` and `src/core/types.ts` before changing anything. Prayer times are religious timings: never invent, default or round one. If a rule is unclear, stop and ask.
 - `src/core` is pure TypeScript (lint enforces it). Timezones and `Intl` only in `src/core/zone`. SQL only in `src/data`. Screens use `src/data/contract.ts`.
 - No network calls, analytics, accounts or remote assets. No new dependency without the maintainer's agreement.
 - Every user-visible string goes through i18n in English and Arabic. Use start/end, never left/right.
 - Tests sit beside the code. Run `npx tsc --noEmit`, `npx eslint src` and `npx jest` before saying a task is done.
+- A change people will notice gets a line under "Unreleased" in `CHANGELOG.md`, in plain words.
 - Do not commit unless asked.
 - `npx expo prebuild` deletes and recreates `ios/` and `android/`, compiled output included. Use `--no-clean` for small config or icon changes.

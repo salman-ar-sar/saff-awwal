@@ -1,4 +1,4 @@
-// Exact copy of docs/m0/schema.sql (a test compares them). Never edit after release: add a new migration.
+// The first schema. docs/schema.sql describes the current one. Never edit after release: add a new migration.
 export const INITIAL_SCHEMA = `-- MasjidTimes M0 proposed schema (SQLite). Proposal only; not wired to the app.
 -- Conventions
 --  * id: UUIDv4 text. created_at/updated_at/deleted_at: UTC epoch ms. deleted_at NULL = live.

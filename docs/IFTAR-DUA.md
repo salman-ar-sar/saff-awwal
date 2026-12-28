@@ -17,7 +17,7 @@ Shown with "Sunan Abi Dawud 2357". The Arabic interface shows the Arabic and the
 | https://hadithunlocked.com/abudawud:2357 | Identical |
 | http://www.hisnmuslim.com/api/ar/68.json (Hisn al-Muslim, item 176) | Same words. Differences below |
 | https://hadeethenc.com/ar/browse/hadith/65511 | Same words, without full vowel marks. Graded Hasan |
-| https://sunnah.com/abudawud:2357 | Not checked: the site refused the automated request (403). **Open it in a browser and compare before release.** |
+| https://sunnah.com/abudawud:2357 | Not checked: the site refused the automated request (403). It still has to be compared in a browser. |
 
 ## Differences
 

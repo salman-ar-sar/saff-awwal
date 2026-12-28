@@ -26,7 +26,7 @@ npm install
 npx expo run:android   # or: npx expo run:ios
 ```
 
-Read [ARCHITECTURE.md](docs/m0/ARCHITECTURE.md), [DECISIONS.md](docs/m0/DECISIONS.md) and `src/core/types.ts` first.
+Read [ARCHITECTURE.md](docs/ARCHITECTURE.md) and `src/core/types.ts` first.
 
 | Folder | What is in it |
 |---|---|
@@ -51,12 +51,13 @@ npm test
 - Put tests beside the code. A bug fix comes with a test that fails without it.
 - Add every new word to both `en.ts` and `ar.ts`. Say so if the Arabic needs a reader.
 - Use start and end, never left and right. Look at the screen in Arabic, in dark mode and at the largest text size.
+- If people will notice the change, add a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md).
 - Never change a released database migration. Add a new one.
 - Please ask before adding a dependency. New ones must be open source and work offline.
 - Keep each pull request to one thing, with screenshots if it changes a screen.
 
 AI tools are welcome. You are still responsible for what you send: read it, run it, and say in the pull request what you checked on a device.
 
-Some comments mention a `spikes/` folder. It holds early experiments and board photos that aren't ours to publish. The photo part of `modules/board-reader/cpp/test/run_tests.sh` needs it; the unit tests don't.
+The board photos used for testing aren't ours to publish. Without them, `modules/board-reader/cpp/test/run_tests.sh` runs its unit tests and skips the photos.
 
 By contributing you agree that your work is under the [MIT licence](LICENSE), and to the [code of conduct](CODE_OF_CONDUCT.md).

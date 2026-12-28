@@ -2,7 +2,7 @@ import { fromPicker, likelyPeriod, resolvePicked } from '../time';
 import type { AdhanEvent, Box, OverrideField, ServiceDate, WallMinutes } from '../types';
 import { zone } from '../zone';
 
-/** Below this a value is left empty for the user, never filled in. Set by the measurements in docs/m0/OCR.md. */
+/** Below this a value is left empty for the user, never filled in. Set by the measurements in docs/LED-BOARDS.md. */
 const SURE = 0.75;
 /** Fewer than this and it was not a board, or not one this reader knows. */
 const FEWEST = 4;

@@ -1,4 +1,4 @@
-// Draws every icon in assets/ from the shapes below, which come from docs/design-review/mockup.html.
+// Draws every icon in assets/ from the shapes below.
 // Needs Google Chrome, used once as an offline drawing tool. Run: node scripts/build-icons.mjs
 import { Buffer } from 'node:buffer';
 import { execFileSync } from 'node:child_process';

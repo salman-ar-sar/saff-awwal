@@ -15,11 +15,12 @@ It makes the key and its password in `~/keys/saff-awwal`, outside this repositor
 ## 2. A release on GitHub
 
 1. Raise `version` in `app.json` and `package.json`. Android's own version number is worked out from it.
-2. Run every check in [CONTRIBUTING.md](../CONTRIBUTING.md), then try the build on a real phone: scan, reminders overnight, widget, backup and restore, and an update over the last release.
-3. Commit, push, then tag:
+2. In `CHANGELOG.md`, move what is under "Unreleased" to a heading for the new version, like `## [0.1.1] - 2026-12-28`, and add its link at the bottom. This becomes the release notes. A tag without it stops before the build.
+3. Run every check in [CONTRIBUTING.md](../CONTRIBUTING.md), then try the build on a real phone: scan, reminders overnight, widget, backup and restore, and an update over the last release.
+4. Commit, push, then tag:
 
    ```bash
-   git tag v0.1.0 && git push origin v0.1.0
+   git tag v0.1.1 && git push origin v0.1.1
    ```
 
 [release.yml](../.github/workflows/release.yml) runs the tests, builds the APK, checks that it cannot use the internet, signs it and publishes it. Versions that start with 0 are marked as a pre-release. To try the build without releasing, press "Run workflow" under Actions; that APK has a debug signature and is only for testing.
@@ -28,23 +29,7 @@ People can then install the APK, or add the repository's address to [Obtainium](
 
 ## 3. F-Droid
 
-F-Droid builds every app itself and [accepts free software only](https://f-droid.org/en/docs/Inclusion_Policy/). Three libraries in the Android build are not free, so **it cannot be accepted as it is**:
-
-| Library | Comes from | What to do |
-|---|---|---|
-| ML Kit text recognition | `modules/text-reader` | A build without it. Use a free reader such as Tesseract, measured on the same test pages first, or leave out "Whole month" from photos. The LED board reader is our own code and can stay. |
-| Firebase Messaging | `expo-notifications` | Leave it out of the build. The app uses local reminders only, never push. |
-| Play services location | `expo-location` | Android's own location service, or leave out "Use my current location". |
-
-Then:
-
-1. Make the free build the second variant, and check it with `./gradlew :app:dependencies | grep -E "gms|firebase|mlkit"`: nothing should be listed.
-2. Add the store text and pictures under `fastlane/metadata/android/en-US` and `ar`.
-3. Tag a release.
-4. Fork [fdroiddata](https://gitlab.com/fdroid/fdroiddata), add `metadata/com.saffawwal.app.yml`, test it with `fdroid build`, and open a merge request. The [submitting guide](https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/) has the details.
-5. Say openly that the app was written with AI. F-Droid has no settled rule for such apps; [a label for them is being discussed](https://gitlab.com/fdroid/admin/-/issues/641).
-
-**IzzyOnDroid is not an option:** its [policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/) turns away "vibe-coded" apps.
+Not possible as the app is. F-Droid [accepts free software only](https://f-droid.org/en/docs/Inclusion_Policy/), and three libraries in the Android build are not free: ML Kit (`modules/text-reader`), Firebase Messaging (`expo-notifications`, unused) and Play services location (`expo-location`). IzzyOnDroid's [policy](https://izzyondroid.org/docs/general/AppInclusionPolicy/) turns away apps written with AI.
 
 ## 4. Google Play
 

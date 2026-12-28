@@ -38,6 +38,12 @@ jobs:
           # 1.2.3 becomes 10203, so Android sees every new version as newer.
           node -e "const f='app.json',a=require('./'+f),[x,y,z]=a.expo.version.split('.').map(Number);a.expo.android.versionCode=x*10000+y*100+z;require('fs').writeFileSync(f,JSON.stringify(a,null,2))"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          # This version's part of the changelog becomes the release notes.
+          awk -v v="$VERSION" '/^## /{p=(index($0,"## [" v "]")==1);next} /^\[[^]]+\]: /{p=0} p' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::CHANGELOG.md has nothing for $VERSION"; exit 1; }
+          LINK=$(grep -F "[$VERSION]: " CHANGELOG.md | cut -d' ' -f2)
+          [ -n "$LINK" ] || { echo "::error::CHANGELOG.md has no link for $VERSION"; exit 1; }
+          { echo 'notes<<END_OF_NOTES'; cat notes.md; echo "**Full changelog:** $LINK"; echo END_OF_NOTES; } | tee -a "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npx expo prebuild --platform android --no-install
         env:
@@ -62,6 +68,7 @@ jobs:
           retention-days: 7
     outputs:
       version: ${{ steps.version.outputs.version }}
+      notes: ${{ steps.version.outputs.notes }}
 
   # The key is only in this job. It runs no code from npm.
   publish:
@@ -94,11 +101,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          NOTES: ${{ needs.build.outputs.notes }}
         run: |
           APK="saff-awwal-$VERSION.apk"
           {
+            printf '%s\n\n### Install\n\n' "$NOTES"
             echo "For 64-bit ARM Android phones. Download \`$APK\` and open it on the phone."
             echo; echo '```'; sha256sum "$APK"; grep 'SHA-256' certificate.txt | head -1; echo '```'
           } > notes.md
           [[ "$VERSION" == 0.* ]] && PRE=--prerelease || PRE=
-          gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --title "Saff Awwal $VERSION" --notes-file notes.md --generate-notes $PRE
+          gh release create "$GITHUB_REF_NAME" "$APK" --verify-tag --title "Saff Awwal $VERSION" --notes-file notes.md $PRE

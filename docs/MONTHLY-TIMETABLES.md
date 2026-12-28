@@ -1,8 +1,8 @@
-# Milestone 4, part 2: reading a monthly timetable
+# Reading a monthly timetable
 
-Status on 2026-12-25: reading and parsing are done and tested on this Mac. The screens are in `src/screens/monthly` and are tested with Jest on the fixtures only; they have not run in the app on either platform.
+Measured in December 2026. The screens are in `src/screens/monthly`.
 
-**These are published timetables from the web, not photos from the owner.** The "photos" were made by a program from the published pages. ML Kit, the Android engine, was measured the same day: see below.
+**Most test pages are published timetables from the web, not photos.** The "photos" were made by a program from the published pages. ML Kit, the Android engine, was measured the same day: see below.
 
 ## How it works
 
@@ -14,7 +14,7 @@ Status on 2026-12-25: reading and parsing are done and tested on this Mac. The s
 
 ## A real photo
 
-The owner's photo of a printed calendar (Malayalam headings, two days to a row, curved page, print showing through, no month name; 1336 × 1230) read with Apple Vision: 96 of 96 printed times right, which is 186 of 186 day and prayer pairs. All six columns were proposed correctly from the times alone, with low confidence. It failed at first because "01-02" was not understood; rows for several days were added for it, so this is not an independent result. The words are kept in `fixtures/malayalam_phone.json`, without the picture.
+A photo of a printed calendar (Malayalam headings, two days to a row, curved page, print showing through, no month name; 1336 × 1230) read with Apple Vision: 96 of 96 printed times right, which is 186 of 186 day and prayer pairs. All six columns were proposed correctly from the times alone, with low confidence. It failed at first because "01-02" was not understood; rows for several days were added for it, so this is not an independent result. The words are kept in `fixtures/malayalam_phone.json`, without the picture.
 
 On Android the same photo gave 174 of 186, none wrong, 12 empty.
 
@@ -26,7 +26,7 @@ On Android the same photo gave 174 of 186, none wrong, 12 empty.
 
 ## A page with three months
 
-The owner's second photo (Malayalam calendar, end of October, November, December, three days to a row, Dhuhr first, beside other print). The Android emulator, cropped in the app first:
+A second photo (Malayalam calendar, end of October, November, December, three days to a row, Dhuhr first, beside other print). The Android emulator, cropped in the app first:
 
 - All three tables were found and given the right months from the sun alone. All six columns were proposed correctly.
 - October and December together: 50 days, 44 ready at once, 6 needed a look (Dhuhr unclear on one line, for example). 42 saved; the two dates that had times were kept.
@@ -35,7 +35,7 @@ The owner's second photo (Malayalam calendar, end of October, November, December
 
 ## Android (ML Kit, bundled model)
 
-Measured on the Pixel 8 Pro emulator, 34 generated photos and the owner's one, both looks. Parsing was tuned on Apple Vision's words, not on ML Kit's.
+Measured on the Pixel 8 Pro emulator, 34 generated photos and the first real one, both looks. Parsing was tuned on Apple Vision's words, not on ML Kit's.
 
 | | Right | Silently wrong | Empty |
 |---|---|---|---|
@@ -72,12 +72,12 @@ By field, all three versions:
 - **Columns**: on the locked pages with a table found, all 233 proposals over the three versions were right. On the tuned pages 211 of 218 were.
 - **How locked it was**: the split was made by hand before any parsing, and the parser never ran on the locked half. But the pages had been seen as pictures, and their truth tables prepared, before the code was frozen.
 
-Made-up pages from the milestone 0 spike (all used for tuning):
+Made-up pages from an early experiment (all used for tuning):
 
 | | Clean | Photo | WhatsApp | Silently wrong |
 |---|---|---|---|---|
 | 10 pages, Latin digits | 97.7% | 98.1% | 96.8% | 1 (Sunrise one minute off) |
-| of these, the spike's weak spot: horizontal rules only, with change rows (`f4_held`) | 340 of 341 | 340 | 340 | 0 (the spike had 4.5%) |
+| of these, that experiment's weak spot: horizontal rules only, with change rows (`f4_held`) | 340 of 341 | 340 | 340 | 0 (it had 4.5%) |
 | 2 pages, Arabic digits | 94.1% | 78.3% | 37.7% | 1 (Isha one minute off) |
 | 2 pages, Persian/Urdu digits | refused | refused | refused | 0 |
 
@@ -90,9 +90,7 @@ Made-up pages from the milestone 0 spike (all used for tuning):
 - PDF pages are not read. Handwriting, two months in one row, and cells with two times were not tested. Two photos of one month are tested on made-up words only.
 - Vision on iOS 16 to 26 may read differently from macOS 27.
 
-## To check on Android
-
-The module compiles against the real ML Kit 16.0.1 and Expo classes (with one stub for a React Native base class), but Gradle has not built it and nothing has run. The test file is not compiled yet.
+## Repeating the Android test
 
 1. Build the reader's test app, then copy the photos to an emulator and read them. `:text-reader` is the module's Gradle name.
 

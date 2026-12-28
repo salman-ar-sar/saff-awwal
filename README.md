@@ -12,7 +12,7 @@ Saff Awwal means "first row". It is a free, open source app for Android and iPho
   <img src="docs/screenshots/today-arabic.png" width="19%" alt="Today in Arabic, laid out right to left">
 </p>
 
-> **Early version.** It has been tested on Android emulators and an iPhone simulator, and not yet on a range of real phones. There is no download yet. Please check its times against your masjid's before you rely on them.
+> **Early version.** It has been tested on Android emulators and an iPhone simulator, and not yet on a range of real phones. The Android app is under [Releases](https://github.com/salman-ar-sar/saff-awwal/releases); there is no iPhone download yet. Please check its times against your masjid's before you rely on them.
 
 ## Why
 
@@ -70,9 +70,10 @@ That APK is signed with a debug key. It is for testing only.
 
 React Native, Expo and TypeScript, with SQLite on the phone. Times are worked out by [adhan-js](https://github.com/batoulapps/adhan-js). The code that decides which time to show is plain TypeScript in `src/core`, with no database, screen or clock in it, so it can be tested thoroughly.
 
-- [Architecture](docs/m0/ARCHITECTURE.md) and [decisions](docs/m0/DECISIONS.md), with the reasons
-- [Design direction](docs/design-review/DIRECTION.md)
-- [How boards](docs/m0/OCR.md) and [monthly timetables](docs/m4/MONTHLY.md) are read
+- [Architecture](docs/ARCHITECTURE.md), with the rules about times and the reasons
+- [Design](docs/DESIGN.md)
+- How [LED boards](docs/LED-BOARDS.md) and [monthly timetables](docs/MONTHLY-TIMETABLES.md) are read
+- [What changed in each version](CHANGELOG.md)
 
 **Written with AI.** Most of this code was written by AI models (Claude), directed and tested by a person. That is why there are so many tests, why the limits above are spelled out, and why outside review is so welcome, above all of anything that affects a prayer time.
 

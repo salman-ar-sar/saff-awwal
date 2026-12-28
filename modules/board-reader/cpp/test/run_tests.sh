@@ -3,6 +3,7 @@
 #   run_tests.sh             everything, default seed
 #   run_tests.sh --seeds 20  also reads every photo with seeds 1..20 and reports how stable the result is
 #   run_tests.sh --ndk       also compiles for Android arm64
+# The photos are not public. Set BOARD_PHOTOS to a folder with photos/ and the truth files, or that part is skipped.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SEEDS=1 NDK=0
@@ -32,5 +33,6 @@ cat "$W"/unit.*
 [ ! -e "$W/unit_failed" ] || exit 1
 
 echo "== photos"
-ls ../../../spikes/ocr/photos/*.jpg | xargs -P3 -n1 sh -c '"$W/photo_tool" --seeds 1 $SEEDS "$0" > "$W/out.$(basename "$0")"'
-python3 -B test/score.py ../../.. "$W"/out.*
+[ -n "${BOARD_PHOTOS:-}" ] || { echo "skipped: BOARD_PHOTOS is not set"; exit 0; }
+ls "$BOARD_PHOTOS"/photos/*.jpg | xargs -P3 -n1 sh -c '"$W/photo_tool" --seeds 1 $SEEDS "$0" > "$W/out.$(basename "$0")"'
+python3 -B test/score.py "$BOARD_PHOTOS" "$W"/out.*

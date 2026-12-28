@@ -3,7 +3,7 @@ const expo = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
   expo,
-  { ignores: ['dist/*', 'ios/*', 'android/*', 'spikes/*'] },
+  { ignores: ['dist/*', 'ios/*', 'android/*'] },
   {
     // src/core is pure: no React, native modules, database, UI or clock.
     files: ['src/core/**/*.ts'],

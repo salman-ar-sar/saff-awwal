@@ -1,5 +1,5 @@
 {
-  "about": "Every bundled alert sound. The build copies only approved entries that have a file. A missing or unapproved Adhan plays the beep and is reported in diagnostics. Candidates to choose from: docs/m3/SOUNDS.md",
+  "about": "Every bundled alert sound. The build copies only approved entries that have a file. A missing or unapproved Adhan plays the beep and is reported in diagnostics.",
   "sounds": {
     "beep": {
       "file": "beep.wav",

@@ -5,7 +5,7 @@ import { inflateSync } from 'zlib';
 import type { MonthlyField, MonthlyScan } from '../types';
 import { blocksOf, cellsToReread, guessColumns, parse, withReread, type CellRead, type ConfirmedColumns, type PageText } from './index';
 
-/** What Apple Vision read on a Mac in photo-like copies of published timetables. See docs/m4/MONTHLY.md. */
+/** What Apple Vision read on a Mac in photo-like copies of published timetables. See docs/MONTHLY-TIMETABLES.md. */
 interface Fixture {
   source: string; set: 'tuned' | 'locked' | 'synthetic'; photo: string; month: string; right: number; columns: ConfirmedColumns; width: number; height: number;
   tokens: [string, number, ...number[]][]; boxes: number[][]; cells: ([string, number] | null)[]; grey: string;

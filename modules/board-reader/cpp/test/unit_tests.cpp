@@ -21,7 +21,7 @@ static void check(bool ok, const std::string& what) {
   if (!ok) { g_failed++; std::printf("  FAIL %s\n", what.c_str()); }
 }
 
-// ---------- ports of spikes/ocr/led/test_layout.py ----------
+// ---------- layout ----------
 struct At { double x, y; const char* text; };
 
 static Cell cell(const At& a) {

@@ -1,6 +1,6 @@
 import { Platform, type TextStyle } from 'react-native';
 
-/** Warm is the masjid's, cool is the app's guess. Values and uses: docs/design-review/DIRECTION.md. */
+/** Warm is the masjid's, cool is the app's guess. Values and uses: docs/DESIGN.md. */
 export interface Palette {
   background: string; // page
   surface: string; // tiles, groups and fields
