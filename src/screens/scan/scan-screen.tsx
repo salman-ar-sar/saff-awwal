@@ -13,6 +13,7 @@ import { QueryView } from '@/components/query-view';
 import { Screen } from '@/components/screen';
 import { readBoard } from '@/core/scan';
 import type { ServiceDate, Uuid } from '@/core/types';
+import { cropFirst } from '@/data/crop-first';
 import { discardPhoto, readPhoto } from '@/data/photos';
 import { useStoreQuery } from '@/hooks/store-provider';
 import { useAnnounce } from '@/hooks/use-announce';
@@ -64,9 +65,9 @@ export function ScanScreen({ masjidId, date, first }: { masjidId: Uuid; date?: S
   useEffect(() => {
     held.current = waiting;
   });
-  const show = (uri: string) => {
+  const show = (uri: string, crop = false) => {
     if (waiting) discardPhoto(waiting);
-    setCropping(false);
+    setCropping(crop);
     setState({ step: 'ready', uri });
   };
   useEffect(() => {
@@ -75,7 +76,9 @@ export function ScanScreen({ masjidId, date, first }: { masjidId: Uuid; date?: S
     if (Platform.OS === 'android') {
       void ImagePicker.getPendingResultAsync().then((found) => {
         const uri = found && 'assets' in found ? found.assets?.[0]?.uri : undefined;
-        if (uri && shown.current) setState({ step: 'ready', uri });
+        if (!uri || !shown.current) return;
+        setState({ step: 'ready', uri });
+        setCropping(cropFirst());
       }, () => undefined);
     }
     return () => {
@@ -89,7 +92,7 @@ export function ScanScreen({ masjidId, date, first }: { masjidId: Uuid; date?: S
       if (from === 'camera' && !(await ImagePicker.requestCameraPermissionsAsync()).granted) return setState({ step: 'failed', problem: 'denied' });
       const picked = await (from === 'camera' ? ImagePicker.launchCameraAsync(OPTIONS) : ImagePicker.launchImageLibraryAsync(OPTIONS));
       const uri = picked.assets?.[0]?.uri;
-      if (uri) show(uri);
+      if (uri) show(uri, cropFirst());
     } catch {
       setState({ step: 'failed', problem: from === 'camera' ? 'camera' : 'photo' });
     }
@@ -130,7 +133,7 @@ export function ScanScreen({ masjidId, date, first }: { masjidId: Uuid; date?: S
               </Notice>
             )}
             {state.step !== 'choose' && state.uri && <PhotoPreview uri={state.uri} height={state.step === 'ready' ? 380 : 260} />}
-            {cropping && waiting && <PhotoCrop uri={waiting} onDone={show} onClose={() => setCropping(false)} />}
+            {cropping && waiting && <PhotoCrop uri={waiting} onDone={(part) => show(part)} onClose={() => setCropping(false)} />}
             {reading ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md }}>
                 <ActivityIndicator color={colors.accent} />

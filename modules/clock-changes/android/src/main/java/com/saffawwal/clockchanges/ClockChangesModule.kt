@@ -17,6 +17,9 @@ class ClockChangesModule : Module() {
       rearm(context) { promise.resolve(null) }
     }
 
+    /** Known before the first screen is drawn. See ReminderTap. */
+    Function("openedFromReminder") { ReminderTap.broughtAppForward }
+
     AsyncFunction("registerTopUp") { taskName: String ->
       val tasks = appContext.legacyModule<TaskManagerInterface>() ?: throw IllegalStateException("expo-task-manager is missing")
       tasks.registerTask(taskName, TopUpConsumer::class.java, emptyMap<String, Any>())

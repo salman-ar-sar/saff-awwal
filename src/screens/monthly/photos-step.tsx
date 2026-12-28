@@ -9,6 +9,7 @@ import { Notice } from '@/components/notice';
 import { Screen } from '@/components/screen';
 import { guessColumns } from '@/core/monthly';
 import type { Uuid } from '@/core/types';
+import { cropFirst } from '@/data/crop-first';
 import { discardPhoto } from '@/data/photos';
 import { readPage, readsArabicDigits, type ReadPage } from '@/data/timetable-reader';
 import { useAnnounce } from '@/hooks/use-announce';
@@ -39,7 +40,9 @@ export function PhotosStep({ masjidId, onRead, onContinue, onManual }: {
   const [pages, setPages] = useState<Page[]>([]);
   const [reading, setReading] = useState<{ page: number; of: number } | null>(null);
   const [problems, setProblems] = useState<Problem[]>([]);
-  const [cropping, setCropping] = useState<string | null>(null);
+  /** Photos to crop, one after the other. */
+  const [toCrop, setToCrop] = useState<string[]>([]);
+  const cropping = toCrop[0];
   const run = useRef(0);
   /** The reader cannot be stopped, so the next page waits for one that was cancelled. */
   const busy = useRef<Promise<unknown>>(Promise.resolve());
@@ -52,6 +55,7 @@ export function PhotosStep({ masjidId, onRead, onContinue, onManual }: {
   const add = (uris: string[]) => {
     setProblems([]);
     setPages((p) => [...p, ...uris.map((uri) => ({ uri, read: null }))]);
+    if (cropFirst()) setToCrop(uris);
   };
   useEffect(() => {
     let here = true;
@@ -141,8 +145,9 @@ export function PhotosStep({ masjidId, onRead, onContinue, onManual }: {
   const crop = (part: string) => {
     discardPhoto(cropping!);
     setPages(pages.map((p) => (p.uri === cropping ? { uri: part, read: null } : p)));
-    setCropping(null);
+    nextCrop();
   };
+  const nextCrop = () => setToCrop((uris) => uris.slice(1));
   const allRead = pages.length > 0 && pages.every((p) => p.read);
 
   return (
@@ -190,7 +195,7 @@ export function PhotosStep({ masjidId, onRead, onContinue, onManual }: {
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingTop: spacing.xs }}>
                     <AppText variant="bodyStrong">{t('monthly.page', { page: n + 1 })}</AppText>
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-                      <Button compact variant="secondary" title={t('crop.open')} accessibilityLabel={t('crop.open.label', { page: n + 1 })} onPress={() => setCropping(p.uri)} />
+                      <Button compact variant="secondary" title={t('crop.open')} accessibilityLabel={t('crop.open.label', { page: n + 1 })} onPress={() => setToCrop([p.uri])} />
                       <Button compact variant="danger" title={t('monthly.page.remove')} accessibilityLabel={t('monthly.page.remove.label', { page: n + 1 })} onPress={() => remove(n)} />
                     </View>
                   </View>
@@ -210,7 +215,12 @@ export function PhotosStep({ masjidId, onRead, onContinue, onManual }: {
           </>
         )}
       </View>
-      {cropping && <PhotoCrop uri={cropping} onDone={crop} onClose={() => setCropping(null)} />}
+      {cropping && (
+        <PhotoCrop
+          uri={cropping} onDone={crop} onClose={nextCrop}
+          label={pages.length > 1 ? t('monthly.page', { page: pages.findIndex((p) => p.uri === cropping) + 1 }) : undefined}
+        />
+      )}
     </Screen>
   );
 }

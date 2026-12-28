@@ -1,6 +1,8 @@
-import { getLastNotificationResponse } from 'expo-notifications';
+import { addNotificationResponseReceivedListener, getLastNotificationResponse } from 'expo-notifications';
 import { File, Paths } from 'expo-file-system';
 import { getLinkingURL } from 'expo-linking';
+
+import { clockChanges } from '@/alerts/native';
 
 const note = () => new File(Paths.cache, 'opening-last-played.txt');
 // Kept beside the database, not in it: the answer is needed before the database is open.
@@ -30,13 +32,19 @@ export const setOpeningWhen = (when: OpeningWhen): void => choice().writeSync(wh
  */
 export function shouldPlayOpening(): boolean {
   try {
-    if (getLastNotificationResponse() || getLinkingURL()) return false;
+    if (clockChanges?.openedFromReminder() || getLastNotificationResponse() || getLinkingURL()) return false;
     if (openingWhen() === 'always') return true;
     const file = note();
     return !file.exists || file.textSync() !== today();
   } catch {
     return false;
   }
+}
+
+/** The phone may report the tap that opened the app only after the opening has begun. */
+export function whenReminderTapped(leave: () => void): () => void {
+  const tap = addNotificationResponseReceivedListener(leave);
+  return () => tap.remove();
 }
 
 export function openingPlayed(): void {

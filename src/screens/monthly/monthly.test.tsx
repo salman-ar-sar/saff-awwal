@@ -18,6 +18,8 @@ jest.mock('@/data/timetable-reader', () => ({ readPage: jest.fn(), readCells: je
 jest.mock('@/data/crop', () => ({
   uprightCopy: jest.fn(async () => ({ uri: 'file:///cache/upright.jpg', width: 1500, height: 2000 })), cropped: jest.fn(async () => 'file:///cache/part.jpg'),
 }));
+let mockCropFirst = false;
+jest.mock('@/data/crop-first', () => ({ cropFirst: () => mockCropFirst, setCropFirst: jest.fn() }));
 jest.mock('expo-image-picker', () => ({
   requestCameraPermissionsAsync: jest.fn(async () => ({ granted: true })), launchCameraAsync: jest.fn(), launchImageLibraryAsync: jest.fn(),
   getPendingResultAsync: jest.fn(async () => null),
@@ -147,6 +149,27 @@ it('reads only the part a page was cropped to', async () => {
   await screen.findByText('Which month is it?');
   expect(readPage).toHaveBeenCalledWith('file:///cache/part.jpg');
   expect(discardPhoto).toHaveBeenCalledWith('file:///cache/raw.jpg');
+});
+
+it('opens each new photo in the crop screen, one after the other', async () => {
+  mockCropFirst = true;
+  try {
+    pageIs(malayalam);
+    picked('one.jpg', 'two.jpg');
+    await open();
+    await press('Choose photos');
+    await fireEvent(await screen.findByTestId('crop'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 393, height: 600 } } });
+    await fireEvent(await screen.findByLabelText('Bottom edge'), 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    await press('Use this part');
+    await waitFor(() => expect(discardPhoto).toHaveBeenCalledWith('file:///cache/one.jpg'));
+    await press('Use the whole photo');
+    await waitFor(() => expect(screen.queryByTestId('crop')).toBeNull());
+    await press('Read 2 pages');
+    await waitFor(() => expect(readPage).toHaveBeenCalledTimes(2));
+    expect(jest.mocked(readPage).mock.calls.map(([uri]) => uri)).toEqual(['file:///cache/part.jpg', 'file:///cache/two.jpg']);
+  } finally {
+    mockCropFirst = false;
+  }
 });
 
 describe('a photo of three months', () => {

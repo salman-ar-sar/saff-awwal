@@ -37,6 +37,13 @@ const PERMISSIONS = [
   'me.everything.badger.permission.BADGE_COUNT_WRITE',
 ];
 
+// Android 13 and later give the first one at install, with nothing for the user to switch on. Google Play accepts it only from
+// alarm and calendar apps. Android 12 knows only the second, which is the "Alarms & reminders" switch.
+const EXACT_ALARMS = [
+  { 'android:name': 'android.permission.USE_EXACT_ALARM' },
+  { 'android:name': 'android.permission.SCHEDULE_EXACT_ALARM', 'android:maxSdkVersion': '32' },
+];
+
 const sounds = Object.values(manifest.sounds)
   .filter((sound) => sound.approved && sound.file)
   .map((sound) => path.posix.join('./assets/sounds', sound.file));
@@ -53,6 +60,16 @@ function withoutPush(config) {
   });
 }
 
+function withExactAlarms(config) {
+  return withAndroidManifest(config, (mod) => {
+    const { manifest: root } = mod.modResults;
+    const names = EXACT_ALARMS.map((permission) => permission['android:name']);
+    const others = (root['uses-permission'] ?? []).filter((item) => !names.includes(item.$['android:name']));
+    root['uses-permission'] = [...others, ...EXACT_ALARMS.map(($) => ({ $ }))];
+    return mod;
+  });
+}
+
 module.exports = function withAlerts(config) {
   config = withNotifications(config, {
     icon: './assets/android-icon-monochrome.png',
@@ -61,5 +78,5 @@ module.exports = function withAlerts(config) {
     enableRemoteNotifications: false,
   });
   config = AndroidConfig.Permissions.withBlockedPermissions(config, PERMISSIONS);
-  return withoutPush(config);
+  return withExactAlarms(withoutPush(config));
 };

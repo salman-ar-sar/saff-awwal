@@ -9,7 +9,7 @@ import { AppRoot } from '@/components/app-root';
 import { openAppStore } from '@/data/app';
 import { useLocale } from '@/i18n';
 import { AppOpening } from '@/opening';
-import { openingPlayed, shouldPlayOpening } from '@/opening/once-a-day';
+import { openingPlayed, shouldPlayOpening, whenReminderTapped } from '@/opening/once-a-day';
 import { SPLASH_FADE_MS } from '@/opening/timeline';
 import { useRemindersRunning } from '@/services/reminders-hook';
 import { useAppTheme } from '@/theme';
@@ -30,6 +30,7 @@ export default function RootLayout() {
     hideSplash();
   }, []);
   const done = useCallback(() => setOpening(false), []);
+  useEffect(() => (opening ? whenReminderTapped(done) : undefined), [opening, done]);
   useEffect(() => {
     if (!appReady || opening) return;
     // Ready means rendered, not yet on the glass: hidden at once, the splash screen gave way to a black flash on iPhone.

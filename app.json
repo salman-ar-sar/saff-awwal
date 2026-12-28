@@ -3,7 +3,7 @@
     "name": "Saff Awwal",
     "slug": "saff-awwal",
     "scheme": "saffawwal",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "locales": { "en": "./locales/en.json", "ar": "./locales/ar.json" },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -22,7 +22,6 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "allowBackup": false,
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
       "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW", "android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE"]
     },
     "plugins": [

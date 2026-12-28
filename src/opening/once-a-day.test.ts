@@ -1,10 +1,19 @@
-import { openingPlayed, openingWhen, setOpeningWhen, shouldPlayOpening } from './once-a-day';
+import { openingPlayed, openingWhen, setOpeningWhen, shouldPlayOpening, whenReminderTapped } from './once-a-day';
 
 let mockFiles: Record<string, string> = {};
 let mockBroken = false;
 let mockResponse: object | null = null;
 let mockLink: string | null = null;
-jest.mock('expo-notifications', () => ({ getLastNotificationResponse: () => mockResponse }));
+let mockStartedByTap = false;
+const mockTaps = new Set<() => void>();
+jest.mock('expo-notifications', () => ({
+  getLastNotificationResponse: () => mockResponse,
+  addNotificationResponseReceivedListener: (heard: () => void) => {
+    mockTaps.add(heard);
+    return { remove: () => mockTaps.delete(heard) };
+  },
+}));
+jest.mock('@/alerts/native', () => ({ clockChanges: { openedFromReminder: () => mockStartedByTap } }));
 jest.mock('expo-linking', () => ({ getLinkingURL: () => mockLink }));
 jest.mock('expo-file-system', () => ({
   Paths: { cache: 'cache', document: 'document' },
@@ -18,7 +27,7 @@ jest.mock('expo-file-system', () => ({
 }));
 
 beforeEach(() => {
-  mockFiles = {}; mockBroken = false; mockResponse = null; mockLink = null;
+  mockFiles = {}; mockBroken = false; mockResponse = null; mockLink = null; mockStartedByTap = false;
   jest.useFakeTimers({ now: new Date(2026, 11, 26, 5, 0) });
 });
 afterEach(() => jest.useRealTimers());
@@ -41,6 +50,21 @@ test('never after a tap on a reminder, a widget or a link, and that day\'s openi
   expect(shouldPlayOpening()).toBe(false);
   mockLink = null;
   expect(shouldPlayOpening()).toBe(true);
+});
+
+test('nor when the phone has not yet reported the tap that started the app', () => {
+  setOpeningWhen('always');
+  mockStartedByTap = true;
+  expect(shouldPlayOpening()).toBe(false);
+});
+
+test('a tap reported only once the opening has begun ends it', () => {
+  const leave = jest.fn();
+  const stop = whenReminderTapped(leave);
+  mockTaps.forEach((tap) => tap());
+  expect(leave).toHaveBeenCalledTimes(1);
+  stop();
+  expect(mockTaps.size).toBe(0);
 });
 
 test('on every start, if the user chose that, but still not after a reminder', () => {

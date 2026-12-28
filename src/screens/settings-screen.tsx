@@ -13,9 +13,11 @@ import { QueryView } from '@/components/query-view';
 import { Screen } from '@/components/screen';
 import { Segmented } from '@/components/segmented';
 import { Sheet } from '@/components/sheet';
+import { SwitchRow } from '@/components/switch-row';
 import type { MethodId } from '@/core/calc';
 import type { AlertPref, MasjidFacts, WidgetKind } from '@/core/types';
 import type { AppSettings, Masjid } from '@/data/contract';
+import { cropFirst, setCropFirst } from '@/data/crop-first';
 import { useStore, useStoreQuery } from '@/hooks/store-provider';
 import { useMasjidName } from '@/hooks/use-masjid-name';
 import { restartApp, useLocale } from '@/i18n';
@@ -72,6 +74,7 @@ export function SettingsScreen() {
                   />
                 </Setting>
                 <OpeningSetting />
+                <CropSetting />
               </Card>
               {restartNeeded && (
                 <Notice title={t('settings.restart.title')}>
@@ -117,6 +120,20 @@ function OpeningSetting() {
       />
     </Setting>
   );
+}
+
+function CropSetting() {
+  const { t } = useLocale();
+  const [on, setOn] = useState(cropFirst);
+  const choose = (next: boolean) => {
+    try {
+      setCropFirst(next);
+      setOn(next);
+    } catch {
+      showFailure(t, 'save');
+    }
+  };
+  return <SwitchRow title={t('settings.crop')} detail={t('settings.crop.detail')} value={on} onChange={choose} />;
 }
 
 function MasjidsRow({ masjids }: { masjids: Masjid[] }) {

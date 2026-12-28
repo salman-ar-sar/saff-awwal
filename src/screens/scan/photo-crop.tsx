@@ -19,8 +19,25 @@ const STEP = 0.05;
 const EDGES: readonly Edge[] = ['top', 'bottom', 'left', 'right'];
 const CORNERS: readonly [Edge, Edge][] = [['top', 'left'], ['top', 'right'], ['bottom', 'left'], ['bottom', 'right']];
 
+interface Props {
+  uri: string;
+  /** Which photo this is, when there are several. */
+  label?: string;
+  onDone: (uri: string) => void;
+  onClose: () => void;
+}
+
 /** Full screen, to keep one part of a photo. `onDone` gets a new file and the caller throws the old one away. */
-export function PhotoCrop({ uri, onDone, onClose }: { uri: string; onDone: (uri: string) => void; onClose: () => void }) {
+export function PhotoCrop(props: Props) {
+  return (
+    // Stays up from one photo to the next: an iPhone may not show a new one while the last is still leaving.
+    <Modal visible animationType="fade" onRequestClose={props.onClose} presentationStyle="fullScreen" statusBarTranslucent navigationBarTranslucent>
+      <Cropper key={props.uri} {...props} />
+    </Modal>
+  );
+}
+
+function Cropper({ uri, label, onDone, onClose }: Props) {
   const { t, rtl } = useLocale();
   const colors = useColors();
   const insets = useSafeAreaInsets();
@@ -93,50 +110,49 @@ export function PhotoCrop({ uri, onDone, onClose }: { uri: string; onDone: (uri:
     setBox((b) => dragged(b, [edge], by, by));
   };
   return (
-    <Modal visible animationType="fade" onRequestClose={onClose} presentationStyle="fullScreen" statusBarTranslucent navigationBarTranslucent>
-      <View style={{ flex: 1, backgroundColor: '#000', direction: rtl ? 'rtl' : 'ltr', paddingTop: insets.top }} onAccessibilityEscape={onClose}>
-        <AppText variant="label" tone="onCarpet" style={{ textAlign: 'center', padding: spacing.md }}>{t(failed ? 'crop.failed' : 'crop.body')}</AppText>
-        {/* A photo is never mirrored, so its sides are counted from the left in Arabic too. */}
-        <View style={{ flex: 1, direction: 'ltr', alignItems: 'center', justifyContent: 'center' }} testID="crop" onLayout={(e) => setRoom(e.nativeEvent.layout)}>
-          {scale > 0 && photo ? (
-            <View style={{ width: size.width + MARGIN * 2, height: size.height + MARGIN * 2, padding: MARGIN }} {...responder.panHandlers}>
-              <View pointerEvents="none" style={size}>
-                <Image source={{ uri: photo.uri }} fadeDuration={0} style={size} />
-                {shade({ left: 0, right: 0, top: 0, height: shown.top })}
-                {shade({ left: 0, right: 0, bottom: 0, top: shown.top + shown.height })}
-                {shade({ left: 0, width: shown.left, top: shown.top, height: shown.height })}
-                {shade({ right: 0, left: shown.left + shown.width, top: shown.top, height: shown.height })}
-                <View style={[{ position: 'absolute', borderWidth: 2, borderColor: colors.lightTop }, shown]}>
-                  {CORNERS.map((corner) => (
-                    <View
-                      key={corner.join()}
-                      style={{
-                        position: 'absolute', width: 26, height: 26, borderColor: colors.lightTop, [corner[0]]: -5, [corner[1]]: -5,
-                        [corner[0] === 'top' ? 'borderTopWidth' : 'borderBottomWidth']: 6, [corner[1] === 'left' ? 'borderLeftWidth' : 'borderRightWidth']: 6,
-                      }}
-                    />
-                  ))}
-                </View>
-                {EDGES.map((edge) => (
+    <View style={{ flex: 1, backgroundColor: '#000', direction: rtl ? 'rtl' : 'ltr', paddingTop: insets.top }} onAccessibilityEscape={onClose}>
+      {label && <AppText variant="bodyStrong" tone="onCarpet" style={{ textAlign: 'center', paddingTop: spacing.md }}>{label}</AppText>}
+      <AppText variant="label" tone="onCarpet" style={{ textAlign: 'center', padding: spacing.md }}>{t(failed ? 'crop.failed' : 'crop.body')}</AppText>
+      {/* A photo is never mirrored, so its sides are counted from the left in Arabic too. */}
+      <View style={{ flex: 1, direction: 'ltr', alignItems: 'center', justifyContent: 'center' }} testID="crop" onLayout={(e) => setRoom(e.nativeEvent.layout)}>
+        {scale > 0 && photo ? (
+          <View style={{ width: size.width + MARGIN * 2, height: size.height + MARGIN * 2, padding: MARGIN }} {...responder.panHandlers}>
+            <View pointerEvents="none" style={size}>
+              <Image source={{ uri: photo.uri }} fadeDuration={0} style={size} />
+              {shade({ left: 0, right: 0, top: 0, height: shown.top })}
+              {shade({ left: 0, right: 0, bottom: 0, top: shown.top + shown.height })}
+              {shade({ left: 0, width: shown.left, top: shown.top, height: shown.height })}
+              {shade({ right: 0, left: shown.left + shown.width, top: shown.top, height: shown.height })}
+              <View style={[{ position: 'absolute', borderWidth: 2, borderColor: colors.lightTop }, shown]}>
+                {CORNERS.map((corner) => (
                   <View
-                    key={edge} accessible accessibilityRole="adjustable" accessibilityLabel={t(`crop.${edge}`)}
-                    accessibilityValue={{ text: t('crop.cutOff', { percent: Math.round(cutOff(edge) * 100) }) }}
-                    accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => nudge(edge, e)}
-                    style={edge === 'top' || edge === 'bottom'
-                      ? { position: 'absolute', left: shown.left, width: shown.width, height: 44, top: shown.top + (edge === 'top' ? 0 : shown.height - 44) }
-                      : { position: 'absolute', top: shown.top, height: shown.height, width: 44, left: shown.left + (edge === 'left' ? 0 : shown.width - 44) }}
+                    key={corner.join()}
+                    style={{
+                      position: 'absolute', width: 26, height: 26, borderColor: colors.lightTop, [corner[0]]: -5, [corner[1]]: -5,
+                      [corner[0] === 'top' ? 'borderTopWidth' : 'borderBottomWidth']: 6, [corner[1] === 'left' ? 'borderLeftWidth' : 'borderRightWidth']: 6,
+                    }}
                   />
                 ))}
               </View>
+              {EDGES.map((edge) => (
+                <View
+                  key={edge} accessible accessibilityRole="adjustable" accessibilityLabel={t(`crop.${edge}`)}
+                  accessibilityValue={{ text: t('crop.cutOff', { percent: Math.round(cutOff(edge) * 100) }) }}
+                  accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]} onAccessibilityAction={(e) => nudge(edge, e)}
+                  style={edge === 'top' || edge === 'bottom'
+                    ? { position: 'absolute', left: shown.left, width: shown.width, height: 44, top: shown.top + (edge === 'top' ? 0 : shown.height - 44) }
+                    : { position: 'absolute', top: shown.top, height: shown.height, width: 44, left: shown.left + (edge === 'left' ? 0 : shown.width - 44) }}
+                />
+              ))}
             </View>
-          ) : !failed && <ActivityIndicator color="#fff" />}
-        </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm, padding: spacing.md, paddingBottom: spacing.md + insets.bottom }}>
-          <Button compact variant="glass" title={t('action.cancel')} disabled={busy} onPress={onClose} />
-          <Button compact variant="glass" title={t('scan.zoom.reset')} disabled={busy || isWhole(box)} onPress={() => setBox(WHOLE)} />
-          <Button compact variant="light" title={t('crop.use')} disabled={!photo} loading={busy} onPress={use} />
-        </View>
+          </View>
+        ) : !failed && <ActivityIndicator color="#fff" />}
       </View>
-    </Modal>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.sm, padding: spacing.md, paddingBottom: spacing.md + insets.bottom }}>
+        <Button compact variant="glass" title={t('action.cancel')} disabled={busy} onPress={onClose} />
+        <Button compact variant="glass" title={t('scan.zoom.reset')} disabled={busy || isWhole(box)} onPress={() => setBox(WHOLE)} />
+        <Button compact variant="light" title={t(isWhole(box) ? 'crop.whole' : 'crop.use')} disabled={!photo} loading={busy} onPress={use} />
+      </View>
+    </View>
   );
 }

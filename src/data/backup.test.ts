@@ -4,6 +4,8 @@ import { createDriver } from './driver';
 import type { TestStore } from './testing';
 import { day, details, open } from './testSupport';
 
+import app from '../../app.json';
+
 const NOW = Date.UTC(2026, 11, 25, 12);
 const stores: TestStore[] = [];
 afterEach(async () => {
@@ -59,7 +61,7 @@ it('is readable, and leaves out photos, sounds, scheduled alerts and drafts', as
   const text = await exportBackup(store.driver, NOW);
   expect(text).not.toMatch(/SECRET|board\.jpg|draft\.jpg|mine\.caf/);
   expect(text).toContain('"isha": "00:20+1"');
-  expect(JSON.parse(text)).toMatchObject({ format: 'saff-awwal-backup', version: 3, exportedAt: '2026-12-25T12:00:00.000Z', appVersion: '0.1.0' });
+  expect(JSON.parse(text)).toMatchObject({ format: 'saff-awwal-backup', version: 3, exportedAt: '2026-12-25T12:00:00.000Z', appVersion: app.expo.version });
   expect(checkBackup(text)).toEqual({
     problems: [], summary: { masjids: 2, days: 2, from: '2026-12-01', to: '2026-12-02', exportedAt: '2026-12-25T12:00:00.000Z' },
   });

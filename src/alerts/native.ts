@@ -4,6 +4,8 @@ import { requireOptionalNativeModule } from 'expo-modules-core';
 export const clockChanges = requireOptionalNativeModule<{
   rearm(): Promise<void>;
   registerTopUp(taskName: string): Promise<void>;
+  /** A tap on a reminder brought the app to the front. Known before the first screen is drawn. */
+  openedFromReminder(): boolean;
 }>('ClockChanges');
 
 /** modules/clock-changes, both phones. createChannel is Android only. */

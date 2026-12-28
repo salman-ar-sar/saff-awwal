@@ -74,5 +74,12 @@ Gemini Helium (12 findings) and DeepSeek V4.1 Flash (10). Accepted and fixed in 
   - The owner has confirmed that the lettering and its vowel marks were checked (2026-12-26).
   - With Reduce Motion the finished sentence fades in once. With a screen reader on it does not play.
   - Settings can make it play on every start instead (owner, 2026-12-26). The choice is a small file beside the database, because it is needed before the database opens, so it is not in the app's backup files.
+  - After a reminder is tapped, the app knows it from the forwarding activity every tap goes through, not only from the later broadcast (2026-12-28).
   - A start means the app was not already running. Coming back to an app left open does not play it.
+- Exact alarms (owner asked for a fix that needs no switch or battery setting, 2026-12-28): Android 13 and later use `USE_EXACT_ALARM`, which is given at install. Before, Android could hold each reminder up to an hour unless the user turned on "Alarms & reminders". Android 12 still needs that switch.
+  - Google Play accepts this permission only from alarm and calendar apps. A Play build may have to go back to the switch.
+  - Android shows its alarm sign in the status bar while a reminder is waiting.
+- New photos open in the crop screen (owner, 2026-12-28), one after the other when several are chosen. Settings can turn it off. The choice is a small file, like the opening's, and is not in backups.
+  - Measured on the 9 LED boards (4 runs each): whole photo 113.5 of 116 times right, cropped 112 to 112.5. The reader finds a board by itself, so cropping mostly helps printed pages. Cropped photos are saved in full quality, because saving them at 0.95 cost more times than the crop.
+- F-Droid is dropped (owner, 2026-12-26): the app has closed Google libraries, which it does not accept.
 - Release APKs are built by GitHub Actions from a version tag, not by EAS (2026-12-27): free without a monthly limit for a public repository, and no Expo account. The signing key is in a separate job that runs no npm code.

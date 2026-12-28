@@ -4,7 +4,8 @@ import type { Box } from '@/core/types';
 
 import { discardPhoto, type Photo } from './photos';
 
-const SAVED = { format: SaveFormat.JPEG, compress: 0.95 };
+// In full quality: at 0.95, saved twice, the board reader lost 7 of 116 times on the test photos and once read a wrong one.
+const SAVED = { format: SaveFormat.JPEG, compress: 1 };
 
 /** A plain copy the right way up, whose size is the size it is shown at. A camera's own file can be lying on its side. */
 export async function uprightCopy(uri: string): Promise<Photo> {

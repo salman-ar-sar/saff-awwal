@@ -25,7 +25,7 @@ Three rules carry most of the safety:
 
 | # | Decision | Why | Rejected |
 |---|---|---|---|
-| 1 | Clean rewrite in `masjid-times-v2`. The old repo is read-only reference. | Owner instruction. | Evolving the old repo |
+| 1 | Clean rewrite in `saff-awwal-private` (called `masjid-times-v2` until 2026-12-27). The old repo is read-only reference. | Owner instruction. | Evolving the old repo |
 | 2 | Expo SDK 58 (RN 0.88), New Architecture, development builds. Move to SDK 59 once stable (planned early January 2027), before native work starts in M3. | 59 covers Google Play's August 2027 target. Starting on a beta adds risk for nothing. | SDK 59 beta now |
 | 3 | iOS 16.4+, Android 10+ (API 29). | SDK 58 needs iOS 16.4. Old Android adds alarm and widget cases with few users. | Android 7+ |
 | 4 | `expo-sqlite` with hand-written SQL migrations and typed repositories. | About 14 tables. The constraints are the safety net and should be readable. | Drizzle ORM |
@@ -83,7 +83,7 @@ Limits: six photos, both boards in South India, no DST or high latitude, and I h
 | Too few real photos to trust scanning: 9 photos of 4 board models, 0 monthly | High | Owner supplies samples; M4 can't close without them |
 | No iPhone available for M3 and M5 gates | High | Simulator work continues, but those gates stay open |
 | Android battery managers delay or kill alarms | High | Alarm-clock delivery, diagnostics, tests on the owner's phone |
-| Google Play rejects the exact-alarm permission | Medium | Ship with the user-granted permission; the app works, less precisely, without it |
+| Google Play rejects the exact-alarm permission | Medium | Outside Play the app uses `USE_EXACT_ALARM`. For Play, go back to the user-granted permission; the app works, less precisely, without it |
 | Timezone data differs between devices | Medium | Decision 6 |
 | Board clock or date is wrong, or has dead segments | Medium | The date is a suggestion the user confirms; low confidence is never prefilled |
 | A dependency calls home | Medium | Decision 13 |

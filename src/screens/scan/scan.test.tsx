@@ -15,6 +15,8 @@ jest.mock('@/data/photos', () => ({
 jest.mock('@/data/crop', () => ({
   uprightCopy: jest.fn(async () => ({ uri: 'file:///cache/upright.jpg', width: 1500, height: 2000 })), cropped: jest.fn(async () => 'file:///cache/part.jpg'),
 }));
+let mockCropFirst = false;
+jest.mock('@/data/crop-first', () => ({ cropFirst: () => mockCropFirst, setCropFirst: jest.fn() }));
 jest.mock('expo-image-picker', () => ({
   requestCameraPermissionsAsync: jest.fn(async () => ({ granted: true })), launchCameraAsync: jest.fn(), launchImageLibraryAsync: jest.fn(),
   getPendingResultAsync: jest.fn(async () => null),
@@ -36,6 +38,7 @@ function photoOf(fields: object = {}, date: object = { value: TODAY, conf: 0.9 }
 
 let id: string;
 beforeEach(async () => {
+  mockCropFirst = false;
   jest.spyOn(Date, 'now').mockReturnValue(NOW);
   jest.clearAllMocks();
   await freshStore();
@@ -157,6 +160,19 @@ it('reads only the part the photo was cropped to', async () => {
   expect(await screen.findByText('12 times read')).toBeOnTheScreen();
   expect(readPhoto).toHaveBeenCalledWith('file:///cache/part.jpg');
   expect(discardPhoto).toHaveBeenCalledWith('file:///cache/raw.jpg');
+});
+
+it('opens a new photo in the crop screen by itself, and takes it whole if nothing is cut', async () => {
+  mockCropFirst = true;
+  photoOf();
+  const user = await renderApp(`/masjid/${id}/scan`);
+  await user.press(await screen.findByRole('button', { name: 'Take a photo' }));
+  await user.press(await screen.findByRole('button', { name: 'Use the whole photo' }));
+  expect(screen.queryByTestId('crop')).toBeNull();
+  await user.press(await screen.findByRole('button', { name: 'Read the times' }));
+  expect(await screen.findByText('12 times read')).toBeOnTheScreen();
+  expect(cropped).not.toHaveBeenCalled();
+  expect(readPhoto).toHaveBeenCalledWith('file:///cache/raw.jpg');
 });
 
 it('shows the photo again with the saved times, and keeps it through a correction', async () => {
